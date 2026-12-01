@@ -79,8 +79,6 @@ export function Turntable(): React.ReactNode {
 
   return (
     <figure className="flex items-center gap-6 sm:gap-10">
-      {/* the link sits over the deck instead of wrapping it, so the deck stays mounted and the arm
-          can swing in */}
       <div className="relative w-36 shrink-0 sm:w-60">
         {deck}
         {song ? (

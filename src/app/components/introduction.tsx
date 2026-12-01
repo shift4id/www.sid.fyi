@@ -57,7 +57,7 @@ export function Introduction({
   return (
     <div className="flex flex-col gap-6 md:grid md:grid-cols-[minmax(0,1fr)_12rem] md:grid-rows-[auto_1fr] md:items-start md:gap-x-16">
       <div className="flex max-w-prose flex-col gap-6 leading-relaxed text-pretty">{intro}</div>
-      <div className="order-2 flex max-w-prose flex-col gap-6 leading-relaxed text-pretty md:order-0 md:col-start-1">
+      <div className="flex max-w-prose flex-col gap-6 leading-relaxed text-pretty md:col-start-1">
         <div className="flex flex-col gap-2">
           <p>i’m interested in:</p>
           <ul aria-live="polite" className="marker:text-muted flex list-disc flex-col gap-1 pl-5">
@@ -80,12 +80,7 @@ export function Introduction({
         </div>
         <p>{outro}</p>
       </div>
-      {/* last in the DOM so the keyboard reaches it after the text; `order` places it on phones */}
-      {aside ? (
-        <div className="order-1 md:order-0 md:col-start-2 md:row-span-2 md:row-start-1">
-          {aside}
-        </div>
-      ) : null}
+      {aside ? <div className="md:col-start-2 md:row-span-2 md:row-start-1">{aside}</div> : null}
     </div>
   );
 }
