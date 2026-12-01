@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { unstable_rethrow } from "next/navigation";
 import { Suspense } from "react";
 import { ChapterOpener } from "@/components/chapter-opener";
 import { Page } from "@/components/page";
@@ -40,6 +41,7 @@ const placeholderSongs = Array.from<undefined>({ length: SIDE_LENGTH * 2 });
 
 async function TopSongs(): Promise<React.ReactNode> {
   const songs = await getTopSongs().catch((err: unknown) => {
+    unstable_rethrow(err);
     console.error("top songs failed", err);
     return [];
   });
@@ -63,6 +65,7 @@ const placeholderArtists = Array.from<undefined>({ length: 10 });
 
 async function TopArtists(): Promise<React.ReactNode> {
   const artists = await getTopArtists().catch((err: unknown) => {
+    unstable_rethrow(err);
     console.error("top artists failed", err);
     return [];
   });
