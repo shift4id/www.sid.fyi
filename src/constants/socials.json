@@ -6,22 +6,16 @@
     "link": "mailto:hi@sid.fyi"
   },
   {
-    "id": "facebook",
-    "name": "facebook",
-    "label": "Siddharth Adusumelli",
-    "link": "https://facebook.com/sid.adusumelli"
-  },
-  {
     "id": "instagram",
     "name": "instagram",
     "label": "@shift4id",
     "link": "https://instagram.com/shift4id"
   },
   {
-    "id": "twitter",
-    "name": "twitter",
+    "id": "x",
+    "name": "x",
     "label": "@shift4id",
-    "link": "https://twitter.com/shift4id"
+    "link": "https://x.com/shift4id"
   },
   {
     "id": "github",

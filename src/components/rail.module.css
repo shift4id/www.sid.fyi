@@ -1,0 +1,15 @@
+.rail {
+  --gutter: 16px;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+@media (min-width: 640px) {
+  .rail {
+    --gutter: max(24px, calc((100vw - 48rem) / 2 + 24px));
+  }
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}

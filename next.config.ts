@@ -10,6 +10,7 @@ const config = {
     ],
     unoptimized: true,
   },
+  redirects: async () => [{ source: "/chat", destination: "/#contact", permanent: true }],
 } satisfies NextConfig;
 
 export default config;

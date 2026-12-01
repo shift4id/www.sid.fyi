@@ -1,21 +1,27 @@
 import type { Metadata } from "next";
 
-export const siteName = "Sid A";
 export const fullName = "Siddharth Adusumelli";
-export const tagline =
-  "is a software engineer who enjoys crafting beautiful and accessible user experiences.";
-export const siteDescription = `${fullName} ${tagline}`;
+export const siteDescription =
+  "Siddharth Adusumelli: songs on repeat, photos, and books worth rereading.";
 
 const twitterHandle = "@shift4id";
 
 export const pages = {
-  jukebox: { title: "Jukebox", description: "Listen to my favorite songs and artists." },
-  gallery: { title: "Gallery", description: "Experience the world through my lens." },
+  jukebox: {
+    title: "Jukebox",
+    description: "What I've had on repeat lately.",
+    tagline: "what i’ve had on repeat lately.",
+  },
+  gallery: {
+    title: "Gallery",
+    description: "Photos I'm proudest of.",
+    tagline: "photos i’m proudest of.",
+  },
   library: {
     title: "Library",
-    description: "Explore various books that have influenced my thinking.",
+    description: "Books I keep coming back to.",
+    tagline: "books i keep coming back to.",
   },
-  chat: { title: "Chat", description: "Let's have a conversation." },
 } as const;
 
 interface PageMetadataOptions {
@@ -25,13 +31,13 @@ interface PageMetadataOptions {
 }
 
 export function pageMetadata({ title, description, path }: PageMetadataOptions): Metadata {
-  const shareTitle = path === "/" ? title : `${title} | ${siteName}`;
+  const shareTitle = path === "/" ? title : `${title} | ${fullName}`;
 
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", url: path, siteName, title: shareTitle, description },
+    openGraph: { type: "website", url: path, siteName: fullName, title: shareTitle, description },
     twitter: {
       card: "summary_large_image",
       site: twitterHandle,

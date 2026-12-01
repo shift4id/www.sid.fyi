@@ -1,0 +1,48 @@
+section.reel {
+  --frame-h: clamp(150px, 26dvh, 260px);
+  scroll-padding-inline: calc(var(--gutter) + 8px);
+}
+@media (max-width: 639px) {
+  section.reel {
+    --frame-h: clamp(110px, 20dvh, 170px);
+  }
+}
+
+.strip {
+  background-color: #202020;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 6px, var(--bg) 6px 14px, transparent 14px 20px),
+    repeating-linear-gradient(90deg, transparent 0 6px, var(--bg) 6px 14px, transparent 14px 20px);
+  background-position:
+    0 8px,
+    0 calc(100% - 8px);
+  background-size: 100% 8px;
+  background-repeat: no-repeat;
+}
+
+.image {
+  height: var(--frame-h);
+}
+.image,
+.enlarged {
+  background: hsl(0 0% 5%);
+}
+
+.print {
+  width: min(92vw, 1400px, calc((100dvh - 200px) * var(--ratio)));
+}
+.enlarged {
+  aspect-ratio: var(--ratio);
+}
+
+/* fixed grays, not theme tokens: the light table is dark in both themes */
+.control {
+  color: #a0a0a0;
+}
+.control:is(:hover, :focus-visible) {
+  color: #e0e0e0;
+}
+.count {
+  min-width: 7ch;
+  color: #808080;
+}

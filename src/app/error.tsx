@@ -1,24 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
-import { Container } from "@/components/container";
-import { Link } from "@/components/link";
-import { siteName } from "@/utils/metadata";
+import { BackLink } from "@/components/back-link";
+import { Page } from "@/components/page";
+import { fullName } from "@/utils/metadata";
 
 interface ErrorPageProps {
   error: Error & { digest?: string };
   reset: () => void;
-}
-
-const actionClassName =
-  "group flex cursor-pointer items-center gap-4 py-1 text-left outline-none select-none";
-
-function Arrow(): React.ReactNode {
-  return (
-    <span className="text-muted group-hover:text-accent group-focus-visible:text-accent transition group-hover:translate-x-1 group-focus-visible:translate-x-1">
-      &rarr;
-    </span>
-  );
 }
 
 export default function ErrorPage({ error, reset }: ErrorPageProps): React.ReactNode {
@@ -27,28 +16,32 @@ export default function ErrorPage({ error, reset }: ErrorPageProps): React.React
   }, [error]);
 
   return (
-    <Container description="Something went wrong..." title="Error">
-      <title>{`Error | ${siteName}`}</title>
-      <div className="flex flex-col gap-4">
-        <p className="text-muted text-sm">
-          This page hit a snag while loading. Trying again usually fixes it.
-        </p>
-        <div className="flex flex-col">
-          <button className={actionClassName} type="button" onClick={reset}>
-            <Arrow />
-            try again
-          </button>
-          <Link className={actionClassName} href="/">
-            <Arrow />
-            go home
-          </Link>
+    <Page>
+      <title>{`Error | ${fullName}`}</title>
+      <header className="flex flex-col gap-8">
+        <BackLink />
+        <div className="flex flex-col items-start gap-3">
+          <h1 className="font-sans text-3xl leading-tight">something broke.</h1>
         </div>
+      </header>
+      <div className="flex flex-col gap-4">
+        <p className="text-muted text-sm">trying again usually fixes it.</p>
+        <button
+          className="group flex cursor-pointer items-center gap-4 self-start py-1 text-left select-none"
+          type="button"
+          onClick={reset}
+        >
+          <span className="text-muted group-hover:text-accent group-focus-visible:text-accent transition group-hover:translate-x-1 group-focus-visible:translate-x-1">
+            &rarr;
+          </span>
+          try again
+        </button>
         {error.digest ? (
           <p className="text-muted text-xs">
-            Reference: <code className="select-all">{error.digest}</code>
+            reference: <code className="select-all">{error.digest}</code>
           </p>
         ) : null}
       </div>
-    </Container>
+    </Page>
   );
 }

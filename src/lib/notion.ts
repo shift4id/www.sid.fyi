@@ -12,6 +12,7 @@ export interface Book {
   title: string;
   author: string;
   image: string;
+  summary: string;
   type: "book";
 }
 
@@ -21,6 +22,9 @@ function getBookData(page: Page): Book {
     title: (page.properties.Title as { title: RichText[] }).title[0].text.content,
     author: (page.properties.Author as { rich_text: RichText[] }).rich_text[0].text.content,
     image: (page.properties.Image as { url: string }).url,
+    summary: (page.properties.Summary as { rich_text: RichText[] }).rich_text
+      .map((t) => t.text.content)
+      .join(""),
     type: "book",
   };
 }
@@ -29,6 +33,7 @@ export async function getBooks(): Promise<Book[]> {
   return await notion.dataSources
     .query({
       data_source_id: serverEnv.BOOK_DATA_SOURCE_ID,
+      filter: { property: "Read", checkbox: { equals: true } },
       sorts: [{ property: "Author", direction: "ascending" }],
     })
     .then(({ results }) =>

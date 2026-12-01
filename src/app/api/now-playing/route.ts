@@ -9,6 +9,7 @@ export async function GET(): Promise<NextResponse> {
 
     return NextResponse.json(nowPlaying ?? null, { status: 200 });
   } catch (err) {
-    return NextResponse.json(err, { status: 500 });
+    console.error("now-playing failed", err);
+    return NextResponse.json({ error: "Could not load now playing" }, { status: 500 });
   }
 }
