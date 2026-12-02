@@ -1,0 +1,56 @@
+.film {
+  --hole: repeating-linear-gradient(
+    90deg,
+    transparent 0 5px,
+    var(--color-background) 5px 8px,
+    transparent 8px 13px
+  );
+  --edge: repeating-linear-gradient(
+    90deg,
+    transparent 0 4px,
+    var(--color-ink) 4px 9px,
+    transparent 9px 13px
+  );
+  background-image: var(--hole), var(--hole), var(--edge), var(--edge);
+  background-position:
+    0 5px,
+    0 calc(100% - 5px),
+    0 4px,
+    0 calc(100% - 4px);
+  background-size:
+    100% 3px,
+    100% 3px,
+    100% 5px,
+    100% 5px;
+  background-repeat: no-repeat;
+}
+
+.book {
+  --h: 100cqh;
+  --w: calc((100cqw - 0.5rem) / 2);
+  --d: calc(var(--h) / 7.5);
+  width: var(--w);
+  height: var(--h);
+  perspective: 1000px;
+  perspective-origin: 50% 100%;
+}
+.cover {
+  background:
+    linear-gradient(var(--color-ink), var(--color-ink)) 25% 15% / 55% 1px no-repeat,
+    linear-gradient(var(--color-ink), var(--color-ink)) 25% 25% / 35% 1px no-repeat,
+    linear-gradient(var(--color-ink), var(--color-ink)) 25% 85% / 55% 1px no-repeat,
+    linear-gradient(90deg, transparent 0 3px, var(--color-ink) 3px 4px, transparent 4px),
+    var(--color-background);
+  transform: translateZ(calc(var(--d) / 2));
+}
+.spine {
+  width: var(--d);
+  transform: translateZ(calc(var(--d) / -2)) rotateY(-90deg);
+}
+.pages {
+  width: var(--d);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 2px, var(--color-ink) 2px 3px),
+    var(--color-background);
+  transform: translateZ(calc(var(--d) / -2)) rotateY(90deg);
+}
