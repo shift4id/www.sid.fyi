@@ -1,6 +1,7 @@
+/** Hex copies of the globals.css tokens, for places CSS can't reach. Change both. */
 export const colors = {
-  accent: "hsl(300, 100%, 75%)",
-  background: "hsl(0, 0%, 7%)",
-  foreground: "hsl(0, 0%, 100%)",
-  muted: "hsl(0, 0%, 65%)",
+  background: "#fff8e7",
+  foreground: "#16161d",
+  muted: "#6c6c6d",
+  highlight: "#81d8d0",
 } as const;

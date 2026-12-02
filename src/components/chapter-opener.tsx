@@ -1,0 +1,20 @@
+import { pages } from "@/utils/metadata";
+import { BackLink } from "./back-link";
+
+interface ChapterOpenerProps {
+  page: keyof typeof pages;
+}
+
+export function ChapterOpener({ page }: ChapterOpenerProps): React.ReactNode {
+  const { title, tagline } = pages[page];
+
+  return (
+    <header className="flex flex-col gap-8">
+      <BackLink />
+      <div className="flex flex-col gap-2">
+        <h1 className="text-title">{title.toLowerCase()}</h1>
+        <p className="text-muted">{tagline}</p>
+      </div>
+    </header>
+  );
+}

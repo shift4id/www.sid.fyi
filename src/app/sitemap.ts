@@ -9,13 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${clientEnv.WEBSITE_URL}/chat`,
-      changeFrequency: "never",
-      priority: 0.8,
-    },
-    {
       url: `${clientEnv.WEBSITE_URL}/gallery`,
-      changeFrequency: "daily",
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
@@ -25,8 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${clientEnv.WEBSITE_URL}/library`,
-      changeFrequency: "daily",
+      changeFrequency: "weekly",
       priority: 0.8,
+    },
+    {
+      url: `${clientEnv.WEBSITE_URL}/colors`,
+      changeFrequency: "yearly",
+      priority: 0.5,
     },
   ];
 }

@@ -1,26 +1,21 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
-import { Syne as Font } from "next/font/google";
+import { Newsreader } from "next/font/google";
 import { Footer } from "@/components/footer";
-import { NavBar } from "@/components/nav-bar";
 import { clientEnv } from "@/constants/env";
 import { colors } from "@/constants/theme";
 import { cn } from "@/utils/cn";
-import {
-  fullName as name,
-  siteDescription as description,
-  siteName as title,
-} from "@/utils/metadata";
 import "@/styles/globals.css";
+import { siteDescription as description, fullName as name } from "@/utils/metadata";
 
 const { WEBSITE_URL } = clientEnv;
 
-const font = Font({
-  weight: "400",
-  style: ["normal"],
-  variable: "--font-syne",
+const serif = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
 });
 
 export const viewport: Viewport = {
@@ -29,7 +24,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(WEBSITE_URL),
-  title: { default: title, template: `%s | ${title}` },
+  title: { default: name, template: `%s | ${name}` },
   description,
   applicationName: "Sid A",
   authors: [{ name, url: WEBSITE_URL }],
@@ -37,12 +32,12 @@ export const metadata: Metadata = {
   referrer: "origin",
   creator: name,
   publisher: name,
-  openGraph: { type: "website", url: WEBSITE_URL, siteName: title, title, description },
+  openGraph: { type: "website", url: WEBSITE_URL, siteName: name, title: name, description },
   twitter: {
     card: "summary_large_image",
     site: "@shift4id",
     creator: "@shift4id",
-    title,
+    title: name,
     description,
   },
   category: "personal",
@@ -50,9 +45,12 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: React.PropsWithChildren): React.ReactNode {
   return (
-    <html className={cn("scroll-smooth antialiased", font.variable)} lang="en">
-      <body className="bg-background text-foreground selection:bg-highlight mx-auto w-full max-w-3xl p-6 sm:pt-20">
-        <NavBar />
+    <html
+      data-scroll-behavior="smooth"
+      className={cn("scroll-smooth antialiased", serif.variable)}
+      lang="en"
+    >
+      <body className="bg-background text-foreground text-body mx-auto flex min-h-dvh w-full max-w-3xl flex-col px-4 font-serif sm:px-6">
         {children}
         <Footer />
         <SpeedInsights />

@@ -5,7 +5,7 @@ const monogram = "SA";
 
 async function loadFont(text: string): Promise<ArrayBuffer | undefined> {
   try {
-    const params = new URLSearchParams({ family: "Syne:wght@400", text });
+    const params = new URLSearchParams({ family: "Newsreader:opsz,wght@72,400", text });
     const css = await fetch(`https://fonts.googleapis.com/css2?${params.toString()}`).then((r) =>
       r.text(),
     );
@@ -42,9 +42,10 @@ export async function renderMonogram({
         gap: fontSize * 0.15,
         width: "100%",
         height: "100%",
-        background: colors.background,
+
+        background: colors.highlight,
         color: colors.foreground,
-        fontFamily: font ? "Syne" : undefined,
+        fontFamily: font ? "Newsreader" : undefined,
         fontSize,
         lineHeight: 1,
       }}
@@ -59,7 +60,7 @@ export async function renderMonogram({
     {
       width,
       height,
-      fonts: font ? [{ name: "Syne", data: font, weight: 400, style: "normal" }] : undefined,
+      fonts: font ? [{ name: "Newsreader", data: font, weight: 400, style: "normal" }] : undefined,
     },
   );
 }
