@@ -2,16 +2,9 @@
 
 import { useEffect, useId, useState } from "react";
 import { Rail } from "@/components/rail";
-import { cloths } from "@/constants/cloths";
 import type { Book } from "@/lib/notion";
 import { cn } from "@/utils/cn";
 import styles from "./book-row.module.css";
-
-function hash(id: string): number {
-  let h = 0;
-  for (const char of id) h = (h * 31 + char.charCodeAt(0)) >>> 0;
-  return h;
-}
 
 /** 14 a shelf: enough to overflow a wide screen, so the row doesn't jump on load. */
 const placeholders = Array.from({ length: 28 }, (_, i) => `placeholder-${String(i)}`);
@@ -25,24 +18,13 @@ function shelve<T>(items: T[]): [T[], T[]] {
   return [items.slice(0, half), items.slice(half)];
 }
 
-function clothsFor(shelf: Book[]): string[] {
-  const colors: string[] = [];
-  for (const book of shelf) {
-    let i = hash(book.id) % cloths.length;
-    if (cloths[i] === colors.at(-1)) i = (i + 1) % cloths.length;
-    colors.push(cloths[i]);
-  }
-  return colors;
-}
-
 interface BookObjectProps {
   book: Book;
-  cloth: string;
   open: boolean;
   onToggle: (book: HTMLButtonElement) => void;
 }
 
-function BookObject({ book, cloth, open, onToggle }: BookObjectProps): React.ReactNode {
+function BookObject({ book, open, onToggle }: BookObjectProps): React.ReactNode {
   const name = `${book.title} by ${book.author}`;
   const summary = useId();
   return (
@@ -56,7 +38,6 @@ function BookObject({ book, cloth, open, onToggle }: BookObjectProps): React.Rea
       )}
       data-book
       onClick={(event) => onToggle(event.currentTarget)}
-      style={{ "--cloth": cloth } as React.CSSProperties}
       type="button"
     >
       <span className={styles.object}>
@@ -140,13 +121,11 @@ export function BookRow({ books }: BookRowProps): React.ReactNode {
   }, [openId]);
 
   const shelves = books
-    ? shelve(books).map((shelf) => {
-        const colors = clothsFor(shelf);
-        return shelf.map((book, i) => (
+    ? shelve(books).map((shelf) =>
+        shelf.map((book) => (
           <BookObject
             key={book.id}
             book={book}
-            cloth={colors[i]}
             onToggle={(el) => {
               // the cover opens leftward; shift the book so the spread stays on screen
               el.style.setProperty(
@@ -157,12 +136,12 @@ export function BookRow({ books }: BookRowProps): React.ReactNode {
             }}
             open={openId === book.id}
           />
-        ));
-      })
+        )),
+      )
     : shelve(placeholders).map((shelf) => shelf.map((id) => <Placeholder key={id} />));
 
   return (
-    <Rail busy={!books} className={cn(styles.row, "pt-6 pb-4")} label="Books">
+    <Rail busy={!books} className={cn(styles.row, "pb-4")} label="Books">
       <div className={cn(styles.shelves, "flex flex-col")}>
         {shelves.map((shelf, i) => (
           <div key={i === 0 ? "top" : "bottom"} className={cn(styles.shelf, "relative flex w-max")}>

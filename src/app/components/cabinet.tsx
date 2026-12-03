@@ -1,5 +1,4 @@
 import { Link } from "@/components/link";
-import { cloths } from "@/constants/cloths";
 import { photos } from "@/constants/photos";
 import { cn } from "@/utils/cn";
 import { pages } from "@/utils/metadata";
@@ -11,6 +10,7 @@ function Turntable(): React.ReactNode {
   return (
     <span aria-hidden className="border-ink bg-surface absolute inset-0 border">
       <span className="border-ink grooves-3 motion-safe:group-hover:animate-spin-slow motion-safe:group-focus-visible:animate-spin-slow absolute top-1/2 left-1/10 aspect-square w-13/20 -translate-y-1/2 rounded-full border">
+        <span className="absolute inset-1/20 rounded-full border border-transparent border-t-current border-l-current opacity-35" />
         <span className="border-ink bg-accent/60 after:bg-background absolute inset-7/20 rounded-full border after:absolute after:inset-2/5 after:rounded-full" />
       </span>
       <svg
@@ -44,7 +44,7 @@ function Film(): React.ReactNode {
   );
 }
 
-const books = [cloths[2], cloths[0]];
+const books = ["left", "right"];
 
 function Shelf(): React.ReactNode {
   return (
@@ -52,12 +52,8 @@ function Shelf(): React.ReactNode {
       aria-hidden
       className={cn(styles.shelf, "absolute inset-0 flex items-end justify-between pb-2.5")}
     >
-      {books.map((cloth) => (
-        <span
-          key={cloth}
-          className={styles.book}
-          style={{ "--cloth": cloth } as React.CSSProperties}
-        >
+      {books.map((book) => (
+        <span key={book} className={styles.book}>
           <span className={styles.object}>
             <span className={styles.cover} />
             <span className={styles.bookSpine} />

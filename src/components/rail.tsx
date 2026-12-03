@@ -66,7 +66,7 @@ export function Rail({ label, className, busy = false, children }: RailProps): R
   return (
     <div className="flex flex-col gap-3">
       {atStart && atEnd ? null : (
-        <div className={cn("-my-1.5 flex justify-end gap-1", busy && "invisible")}>
+        <div className={cn("relative z-10 -my-1.5 flex justify-end gap-1", busy && "invisible")}>
           <button
             aria-label={`Scroll ${label.toLowerCase()} back`}
             className={arrow}

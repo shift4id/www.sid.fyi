@@ -8,22 +8,41 @@ section.reel {
   }
 }
 
+/* sprocket holes: an ink rectangle with a page-colored one inset 1px on top */
 .strip {
-  background-color: #202020;
-  background-image:
-    repeating-linear-gradient(90deg, transparent 0 6px, var(--bg) 6px 14px, transparent 14px 20px),
-    repeating-linear-gradient(90deg, transparent 0 6px, var(--bg) 6px 14px, transparent 14px 20px);
+  --hole: repeating-linear-gradient(
+    90deg,
+    transparent 0 7px,
+    var(--bg) 7px 13px,
+    transparent 13px 20px
+  );
+  --edge: repeating-linear-gradient(
+    90deg,
+    transparent 0 6px,
+    var(--ink) 6px 14px,
+    transparent 14px 20px
+  );
+  border: 1px solid var(--ink);
+  background-color: var(--surface);
+  background-image: var(--hole), var(--hole), var(--edge), var(--edge);
   background-position:
+    0 9px,
+    0 calc(100% - 9px),
     0 8px,
     0 calc(100% - 8px);
-  background-size: 100% 8px;
+  background-size:
+    100% 6px,
+    100% 6px,
+    100% 8px,
+    100% 8px;
   background-repeat: no-repeat;
 }
 
 .image {
   height: var(--frame-h);
+  border: 1px solid var(--ink);
+  background: var(--rule);
 }
-.image,
 .enlarged {
   background: hsl(0 0% 5%);
 }
