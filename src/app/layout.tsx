@@ -19,7 +19,10 @@ const serif = Newsreader({
 });
 
 export const viewport: Viewport = {
-  themeColor: colors.background,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: colors.background },
+    { media: "(prefers-color-scheme: dark)", color: colors.backgroundDark },
+  ],
 };
 
 export const metadata: Metadata = {

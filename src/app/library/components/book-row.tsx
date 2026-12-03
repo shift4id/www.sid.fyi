@@ -58,7 +58,7 @@ function BookObject({ book, open, onToggle }: BookObjectProps): React.ReactNode 
             <span
               className={cn(
                 styles.title,
-                "line-clamp-4 font-sans font-medium text-balance",
+                "line-clamp-4 font-medium text-balance",
                 book.image && "sr-only",
               )}
             >
@@ -72,7 +72,7 @@ function BookObject({ book, open, onToggle }: BookObjectProps): React.ReactNode 
             aria-hidden
             className={cn(styles.endpaper, "flex flex-col justify-center text-balance")}
           >
-            <span className={cn(styles.heading, "font-sans")}>{book.title}</span>
+            <span className={styles.heading}>{book.title}</span>
             <span className="italic">{book.author}</span>
           </span>
         </span>
@@ -80,7 +80,7 @@ function BookObject({ book, open, onToggle }: BookObjectProps): React.ReactNode 
           aria-hidden
           className={cn(styles.spine, "flex items-center justify-center overflow-hidden py-4")}
         >
-          <span className="max-h-full truncate font-sans">{book.title}</span>
+          <span className="max-h-full truncate">{book.title}</span>
         </span>
         <span aria-hidden className={styles.pages} />
       </span>

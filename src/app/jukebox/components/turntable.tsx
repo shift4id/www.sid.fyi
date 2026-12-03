@@ -94,7 +94,7 @@ export function Turntable(): React.ReactNode {
         {song ? (
           <>
             <span className="text-muted mb-1 text-sm italic">now playing</span>
-            <span className="font-sans text-lg leading-tight text-balance">{song.name}</span>
+            <span className="text-lg leading-tight text-balance">{song.name}</span>
             <span className="text-muted text-base italic">{song.artist}</span>
           </>
         ) : song === null ? (

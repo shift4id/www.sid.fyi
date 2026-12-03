@@ -71,13 +71,12 @@
   backface-visibility: hidden;
 }
 .cover {
-  --stamp: var(--ink);
   inset-inline: 0;
   border: 1px solid var(--ink);
   background:
-    linear-gradient(var(--stamp), var(--stamp)) 26% 16% / 56% 5% no-repeat,
-    linear-gradient(var(--stamp), var(--stamp)) 26% 25% / 36% 5% no-repeat,
-    linear-gradient(var(--stamp), var(--stamp)) 26% 86% / 56% 1px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 26% 16% / 56% 5% no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 26% 25% / 36% 5% no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 26% 86% / 56% 1px no-repeat,
     linear-gradient(90deg, transparent 0 3px, var(--ink) 3px 4px, transparent 4px),
     var(--surface);
   transform: translateZ(calc(var(--d) / 2));

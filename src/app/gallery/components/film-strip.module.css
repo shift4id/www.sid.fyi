@@ -43,15 +43,12 @@ section.reel {
   border: 1px solid var(--ink);
   background: var(--rule);
 }
-.enlarged {
-  background: hsl(0 0% 5%);
-}
-
 .print {
   width: min(92vw, 1400px, calc((100dvh - 200px) * var(--ratio)));
 }
 .enlarged {
   aspect-ratio: var(--ratio);
+  background: hsl(0 0% 5%);
 }
 
 /* fixed grays, not theme tokens: the light table is dark in both themes */

@@ -21,7 +21,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps): React.React
       <header className="flex flex-col gap-8">
         <BackLink />
         <div className="flex flex-col items-start gap-3">
-          <h1 className="font-sans text-3xl leading-tight">something broke.</h1>
+          <h1 className="text-3xl leading-tight">something broke.</h1>
         </div>
       </header>
       <div className="flex flex-col gap-4">

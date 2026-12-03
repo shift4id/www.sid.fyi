@@ -21,7 +21,7 @@ export function ArtistCard({ artist, position }: ArtistCardProps): React.ReactNo
       />
       <span className="flex min-w-0 flex-col">
         <span className="text-muted text-xs tabular-nums">{position}</span>
-        <span className="group-hover:text-accent group-focus-visible:text-accent truncate font-sans leading-tight transition">
+        <span className="group-hover:text-accent group-focus-visible:text-accent truncate leading-tight transition">
           {artist?.name ?? " "}
         </span>
         <span className="text-muted truncate text-sm italic">
