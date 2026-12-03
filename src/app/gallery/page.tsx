@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/container";
+import { ChapterOpener } from "@/components/chapter-opener";
+import { Page } from "@/components/page";
+import { clientEnv } from "@/constants/env";
+import { photos } from "@/constants/photos";
 import { pageMetadata, pages } from "@/utils/metadata";
-import { Photos } from "./components/photos";
+import { FilmStrip } from "./components/film-strip";
 
-const containerProps = pages.gallery;
-
-export const metadata: Metadata = pageMetadata({ ...containerProps, path: "/gallery" });
+export const metadata: Metadata = pageMetadata({ ...pages.gallery, path: "/gallery" });
 
 export default function Gallery(): React.ReactNode {
   return (
-    <Container {...containerProps}>
-      <Photos />
-    </Container>
+    <Page>
+      <ChapterOpener page="gallery" />
+      <FilmStrip baseUrl={`${String(clientEnv.CDN_URL)}/photos`} photos={photos} />
+    </Page>
   );
 }

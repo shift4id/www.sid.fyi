@@ -1,0 +1,47 @@
+section.reel {
+  --frame-h: clamp(9.5rem, 26dvh, 16rem);
+  scroll-padding-inline: calc(var(--spacing-gutter) + 0.5rem);
+}
+@media (width < 40rem) {
+  section.reel {
+    --frame-h: clamp(7rem, 20dvh, 10.5rem);
+  }
+}
+
+.strip {
+  --hole: repeating-linear-gradient(
+    90deg,
+    transparent 0 7px,
+    var(--color-background) 7px 13px,
+    transparent 13px 20px
+  );
+  --edge: repeating-linear-gradient(
+    90deg,
+    transparent 0 6px,
+    var(--color-ink) 6px 14px,
+    transparent 14px 20px
+  );
+  background-image: var(--hole), var(--hole), var(--edge), var(--edge);
+  background-position:
+    0 9px,
+    0 calc(100% - 9px),
+    0 8px,
+    0 calc(100% - 8px);
+  background-size:
+    100% 6px,
+    100% 6px,
+    100% 8px,
+    100% 8px;
+  background-repeat: no-repeat;
+}
+
+.print {
+  width: min(92vw, 87.5rem, calc((100dvh - 12.5rem) * var(--ratio)));
+}
+.enlarged {
+  background: var(--color-background);
+  outline: 1px solid var(--color-ink);
+}
+.count {
+  min-width: 7ch;
+}
