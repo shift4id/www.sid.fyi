@@ -80,6 +80,11 @@ section.row {
     linear-gradient(90deg, transparent 0 5px, var(--color-ink) 5px 6px, transparent 6px),
     var(--color-background);
 }
+.cover.art {
+  background:
+    var(--art) center / cover no-repeat,
+    var(--color-background);
+}
 .title {
   font-size: calc(var(--h) / 12);
   line-height: 1.1;

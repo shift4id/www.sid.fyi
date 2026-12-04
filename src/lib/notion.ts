@@ -11,6 +11,7 @@ export interface Book {
   id: string;
   title: string;
   author: string;
+  image: string;
   summary: string;
   type: "book";
 }
@@ -20,6 +21,7 @@ function getBookData(page: Page): Book {
     id: page.id,
     title: (page.properties.Title as { title: RichText[] }).title[0].text.content,
     author: (page.properties.Author as { rich_text: RichText[] }).rich_text[0].text.content,
+    image: (page.properties.Image as { url: string }).url,
     summary: (page.properties.Summary as { rich_text: RichText[] }).rich_text
       .map((t) => t.text.content)
       .join(""),

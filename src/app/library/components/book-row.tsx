@@ -58,11 +58,33 @@ function BookObject({ book, open, onToggle }: BookObjectProps): React.ReactNode 
           <span id={summary}>{book.summary}</span>
         </span>
         <span className={cn(styles.lid, lid)}>
-          <span className={cn(styles.cover, cover, "flex flex-col justify-between text-left")}>
-            <span className={cn(styles.title, "line-clamp-4 font-medium text-balance")}>
+          <span
+            className={cn(
+              styles.cover,
+              cover,
+              book.image && styles.art,
+              "flex flex-col justify-between text-left",
+            )}
+            style={
+              book.image ? ({ "--art": `url("${book.image}")` } as React.CSSProperties) : undefined
+            }
+          >
+            <span
+              className={cn(
+                styles.title,
+                "line-clamp-4 font-medium text-balance",
+                book.image && "sr-only",
+              )}
+            >
               {book.title}
             </span>
-            <span className={cn(styles.author, "border-ink line-clamp-2 border-t italic")}>
+            <span
+              className={cn(
+                styles.author,
+                "border-ink line-clamp-2 border-t italic",
+                book.image && "sr-only",
+              )}
+            >
               {book.author}
             </span>
           </span>
@@ -131,7 +153,7 @@ export function BookRow({ books }: BookRowProps): React.ReactNode {
             key={book.id}
             book={book}
             onToggle={(el) => {
-              // the cover is blank, so only the page needs to stay in view
+              // bring the book into view so the open page is readable
               if (openId !== book.id) {
                 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
                 el.scrollIntoView({
