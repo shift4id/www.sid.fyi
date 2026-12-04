@@ -91,7 +91,7 @@ export function Cabinet({
             <span className="relative block aspect-5/4">
               <Object />
             </span>
-            <span className="group-hover:text-accent group-focus-visible:text-accent flex items-center gap-1 text-sm italic transition-colors">
+            <span className="group-hover:text-accent group-focus-visible:text-accent text-small flex items-center gap-1 italic transition-colors">
               {page}
               <span
                 aria-hidden

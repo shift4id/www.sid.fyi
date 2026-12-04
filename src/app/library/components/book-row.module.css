@@ -41,13 +41,12 @@ section.row {
   transform: translateX(0) rotateY(0deg);
 }
 .book[aria-expanded="true"] .lid {
-  transform: translateZ(calc(var(--d) / 2)) rotateY(-120deg);
+  transform: translateZ(calc(var(--d) / 2)) rotateY(-105deg);
   transition-delay: 0.12s;
 }
 .book:is(:hover, :focus-visible):not([aria-expanded="true"]) .object {
   transform: translateX(0) rotateY(0deg);
 }
-/* hover lifts the cover: a hint that it opens */
 .book:is(:hover, :focus-visible):not([aria-expanded="true"]) .lid {
   transform: translateZ(calc(var(--d) / 2)) rotateY(-20deg);
 }

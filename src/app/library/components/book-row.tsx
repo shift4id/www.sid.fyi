@@ -153,7 +153,6 @@ export function BookRow({ books }: BookRowProps): React.ReactNode {
             key={book.id}
             book={book}
             onToggle={(el) => {
-              // bring the book into view so the open page is readable
               if (openId !== book.id) {
                 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
                 el.scrollIntoView({

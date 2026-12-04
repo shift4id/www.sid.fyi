@@ -30,12 +30,12 @@ export function Turntable(): React.ReactNode {
       <figcaption aria-live="polite" className="flex min-w-0 flex-col gap-1">
         {song ? (
           <>
-            <span className="text-muted mb-1 text-sm italic">now playing</span>
-            <span className="text-lg leading-tight text-balance">{song.name}</span>
-            <span className="text-muted text-base italic">{song.artist}</span>
+            <span className="text-muted text-small mb-1 italic">now playing</span>
+            <span className="text-lead text-balance">{song.name}</span>
+            <span className="text-muted text-body italic">{song.artist}</span>
           </>
         ) : song === null ? (
-          <span className="text-muted text-base italic">nothing on the platter right now</span>
+          <span className="text-muted text-body italic">nothing on the platter right now</span>
         ) : null}
       </figcaption>
     </figure>

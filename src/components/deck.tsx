@@ -1,6 +1,6 @@
 import { cn } from "@/utils/cn";
 
-/** idle: stopped. playing: spinning. hover: plays while its link (a `group`) is hovered or focused. */
+/** `hover` spins only while the parent link (a `group`) is hovered or focused. */
 type DeckState = "idle" | "playing" | "hover";
 
 const spin = {
@@ -65,7 +65,7 @@ interface DeckProps {
   className?: string;
 }
 
-/** The one turntable drawing: the home page's jukebox tile and the jukebox page share it. */
+/** Shared by the home page's jukebox tile and the jukebox page. */
 export function Deck({ state, image, loading, className }: DeckProps): React.ReactNode {
   const spinning = cn("motion-safe:animate-spin-slow motion-safe:paused", spin[state]);
   return (

@@ -33,11 +33,11 @@ export function Sleeve({ song, position }: SleeveProps): React.ReactNode {
         />
       </span>
       <span className="flex min-w-0 flex-col">
-        <span className="text-muted text-xs tabular-nums">{position}</span>
+        <span className="text-muted text-meta tabular-nums">{position}</span>
         <span className="group-hover:text-accent group-focus-visible:text-accent truncate leading-tight transition">
           {song?.name ?? " "}
         </span>
-        <span className="text-muted truncate text-sm italic">{song?.artist ?? " "}</span>
+        <span className="text-muted text-small truncate italic">{song?.artist ?? " "}</span>
       </span>
     </>
   );

@@ -46,17 +46,14 @@ const email = (
 export default function Home(): React.ReactNode {
   return (
     <Page>
-      <h1 className="text-5xl leading-none tracking-tight text-balance sm:text-7xl">
-        {fullName.toLowerCase()}
-      </h1>
+      <h1 className="text-display text-balance">{fullName.toLowerCase()}</h1>
       <Introduction
         aside={<Cabinet />}
         interests={interests}
         intro={
           <>
             <p>
-              hey, i’m sid! an engineer born, raised, and still based in the bay
-              area, ca
+              hey, i’m sid. i’m an engineer based in the bay area
               <LocalTime />.
             </p>
             <p>
@@ -64,13 +61,13 @@ export default function Home(): React.ReactNode {
               <Link className={inline} href="https://ode.com" target="_blank">
                 ode with anthropic
               </Link>
-              .
+              . i help companies ship ai into their products, then build the tools that tell us
+              whether it actually works.
             </p>
             <p>
-              i build by two rules, borrowed from people who did it better:
-              dieter rams’ “less, but better” and louis sullivan’s “form follows
-              function.” still working on both. i’m also a little too into fonts
-              and{" "}
+              i build by two rules, borrowed from people who did it better: dieter rams’ “less, but
+              better” and louis sullivan’s “form follows function.” still working on both. i’m also
+              a little too into fonts and{" "}
               <Link className={inline} href="/colors">
                 colors
               </Link>

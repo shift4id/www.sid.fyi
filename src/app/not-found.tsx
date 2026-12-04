@@ -10,7 +10,7 @@ export default function NotFound(): React.ReactNode {
     <Page>
       <header className="flex flex-col gap-8">
         <BackLink />
-        <h1 className="text-3xl leading-tight">you seem lost.</h1>
+        <h1 className="text-title">you seem lost.</h1>
       </header>
       <section aria-labelledby="elsewhere" className="flex flex-col gap-4">
         <p className="text-muted" id="elsewhere">

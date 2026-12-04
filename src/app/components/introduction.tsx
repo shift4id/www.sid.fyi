@@ -56,8 +56,8 @@ export function Introduction({
 
   return (
     <div className="flex flex-col gap-6 md:grid md:grid-cols-[minmax(0,1fr)_12rem] md:grid-rows-[auto_1fr] md:items-start md:gap-x-16">
-      <div className="flex max-w-prose flex-col gap-6 leading-relaxed text-pretty">{intro}</div>
-      <div className="flex max-w-prose flex-col gap-6 leading-relaxed text-pretty md:col-start-1">
+      <div className="flex max-w-prose flex-col gap-6 text-pretty">{intro}</div>
+      <div className="flex max-w-prose flex-col gap-6 text-pretty md:col-start-1">
         <div className="flex flex-col gap-2">
           <p>i’m interested in:</p>
           <ul aria-live="polite" className="marker:text-muted flex list-disc flex-col gap-1 pl-5">
@@ -71,7 +71,7 @@ export function Introduction({
             ))}
           </ul>
           <button
-            className="text-muted decoration-rule hover:decoration-accent hover:text-accent focus-visible:text-accent focus-underline cursor-pointer self-start text-sm underline underline-offset-4 transition pointer-coarse:-my-3 pointer-coarse:py-3"
+            className="text-muted decoration-rule hover:decoration-accent hover:text-accent focus-visible:text-accent focus-underline text-small cursor-pointer self-start underline underline-offset-4 transition pointer-coarse:-my-3 pointer-coarse:py-3"
             onClick={() => writeMode(other)}
             type="button"
           >

@@ -1,26 +1,43 @@
 @import "tailwindcss";
 
 @theme static {
-  --color-cosmic-latte: #fff8e7; /* Johns Hopkins, 2002: the average color of all the light in the universe */
-  --color-eigengrau: #16161d; /* Gustav Fechner, 1860: the dark gray the eye sees when there is no light at all */
-  --color-middle-gray: #767676; /* photography: the 18% gray card a light meter aims for, Zone V in Ansel Adams' Zone System */
-  --color-international-orange: #c0362c; /* Irving Morrow, 1935: the Golden Gate Bridge, kept from its primer */
-  --color-tiffany-blue: #81d8d0; /* Tiffany, 1845: the Blue Book cover, now Pantone 1837 */
+  --color-cosmic-latte: #fff8e7;
+  --color-eigengrau: #16161d;
+  --color-middle-gray: #767676;
+  --color-international-orange: #c0362c;
+  --color-tiffany-blue: #81d8d0;
 
   --color-background: var(--color-cosmic-latte);
   --color-foreground: var(--color-eigengrau);
 
-  /* middle gray, deepened until small text passes contrast on the background */
   --color-muted: color-mix(in srgb, var(--color-middle-gray) 90%, var(--color-eigengrau));
   --color-rule: color-mix(in srgb, var(--color-middle-gray) 30%, var(--color-background));
 
   --color-accent: var(--color-international-orange);
   --color-highlight: var(--color-tiffany-blue);
 
-  /* the one ink every drawing is made of: opaque, so crossing strokes never darken */
   --color-ink: color-mix(in srgb, var(--color-foreground) 55%, var(--color-background));
 
   --spacing-gutter: 1rem;
+
+  --text-*: initial;
+  --text-meta: 0.875rem;
+  --text-meta--line-height: 1.4;
+  --text-small: 1rem;
+  --text-small--line-height: 1.5;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.6;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.3;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.01em;
+  --text-title: 2rem;
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.02em;
+  --text-display: clamp(2.75rem, 2rem + 3vw, 3.75rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.03em;
 
   --ease-slide: cubic-bezier(0.3, 0.1, 0.2, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);

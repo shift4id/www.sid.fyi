@@ -26,7 +26,7 @@ const colors: Color[] = [
     token: "eigengrau",
     name: "eigengrau",
     hex: "#16161d",
-    role: "text",
+    role: "primary text",
     description:
       "a faintly blue near-black, the color you see when you close your eyes in a dark room (try it), which gustav fechner named “intrinsic gray” in 1860.",
   },
@@ -71,10 +71,10 @@ export default function Colors(): React.ReactNode {
               className="border-ink mt-1 block aspect-square w-full border"
               style={{ backgroundColor: `var(--color-${token})` }}
             />
-            <div className="flex max-w-prose flex-col gap-2 leading-relaxed text-pretty">
-              <h2 className="flex flex-wrap items-baseline gap-x-3">
-                <span className="text-lg">{name}</span>
-                <span className="text-muted text-sm tabular-nums">
+            <div className="flex max-w-prose flex-col gap-2 text-pretty">
+              <h2 className="flex flex-wrap items-baseline gap-x-2">
+                <span>{name}</span>
+                <span className="text-muted tabular-nums">
                   {hex} · {role}
                 </span>
               </h2>

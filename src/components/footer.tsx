@@ -9,7 +9,7 @@ export function Footer(): React.ReactNode {
     >
       <ul
         aria-label="Contact"
-        className="flex flex-wrap gap-x-4 gap-y-1 text-sm pointer-coarse:gap-x-5"
+        className="text-small flex flex-wrap gap-x-4 gap-y-1 pointer-coarse:gap-x-5"
       >
         {socials.map(({ id, name, label, link }) => (
           <li key={id}>
@@ -24,7 +24,7 @@ export function Footer(): React.ReactNode {
           </li>
         ))}
       </ul>
-      <p className="text-xs">&copy; Siddharth Adusumelli</p>
+      <p className="text-meta">&copy; Siddharth Adusumelli</p>
     </footer>
   );
 }

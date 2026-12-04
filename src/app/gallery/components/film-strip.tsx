@@ -17,7 +17,7 @@ const markIfLoaded = (img: HTMLImageElement | null): void => {
 };
 
 const control =
-  "text-muted hover:text-accent focus-visible:text-accent cursor-pointer px-1 py-2.5 text-xs transition-colors pointer-coarse:py-3.5 focus-visible:outline-none";
+  "text-muted hover:text-accent focus-visible:text-accent cursor-pointer px-1 py-2.5 text-meta transition-colors pointer-coarse:py-3.5 focus-visible:outline-none";
 
 interface FilmStripProps {
   photos: Photo[];
@@ -155,7 +155,7 @@ export function FilmStrip({ photos, baseUrl }: FilmStripProps): React.ReactNode 
             </div>
           </figure>
         ) : null}
-        <div className="flex items-center gap-5 text-xs">
+        <div className="text-meta flex items-center gap-5">
           <button className={control} onClick={() => step(-1)} type="button">
             &larr; prev
           </button>

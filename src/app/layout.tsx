@@ -50,7 +50,7 @@ export default function Layout({ children }: React.PropsWithChildren): React.Rea
       className={cn("scroll-smooth antialiased", serif.variable)}
       lang="en"
     >
-      <body className="bg-background text-foreground mx-auto flex min-h-dvh w-full max-w-3xl flex-col px-4 font-serif text-base sm:px-6">
+      <body className="bg-background text-foreground text-body mx-auto flex min-h-dvh w-full max-w-3xl flex-col px-4 font-serif sm:px-6">
         {children}
         <Footer />
         <SpeedInsights />

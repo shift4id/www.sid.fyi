@@ -21,7 +21,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps): React.React
       <header className="flex flex-col gap-8">
         <BackLink />
         <div className="flex flex-col gap-2">
-          <h1 className="text-3xl leading-tight">something broke.</h1>
+          <h1 className="text-title">something broke.</h1>
           <p className="text-muted">trying again usually fixes it.</p>
         </div>
       </header>
@@ -37,7 +37,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps): React.React
           try again
         </button>
         {error.digest ? (
-          <p className="text-muted text-xs">
+          <p className="text-muted text-meta">
             reference: <span className="select-all">{error.digest}</span>
           </p>
         ) : null}

@@ -18,7 +18,7 @@ export function ArtistCard({ artist, position }: ArtistCardProps): React.ReactNo
         style={artist?.image ? { backgroundImage: `url(${artist.image})` } : undefined}
       />
       <span className="flex min-w-0 flex-col">
-        <span className="text-muted text-xs tabular-nums">{position}</span>
+        <span className="text-muted text-meta tabular-nums">{position}</span>
         <span className="group-hover:text-accent group-focus-visible:text-accent truncate leading-tight transition">
           {artist?.name ?? " "}
         </span>

@@ -13,7 +13,7 @@ import { Turntable } from "./components/turntable";
 
 function Songs({ songs }: { songs: (Song | undefined)[] }): React.ReactNode {
   return (
-    <ol className="grid gap-x-10 gap-y-4 sm:grid-cols-2">
+    <ol className="grid gap-x-10 gap-y-4 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-5">
       {songs.map((song, i) => (
         <li key={song?.id ?? String(i)}>
           <Sleeve position={i + 1} song={song} />
@@ -37,7 +37,7 @@ async function TopSongs(): Promise<React.ReactNode> {
 
 function Artists({ artists }: { artists: (Profile | undefined)[] }): React.ReactNode {
   return (
-    <ol className="grid gap-x-10 gap-y-4 sm:grid-cols-2">
+    <ol className="grid gap-x-10 gap-y-4 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-5">
       {artists.map((artist, i) => (
         <li key={artist?.id ?? String(i)}>
           <ArtistCard artist={artist} position={i + 1} />

@@ -12,7 +12,7 @@ export function ChapterOpener({ page }: ChapterOpenerProps): React.ReactNode {
     <header className="flex flex-col gap-8">
       <BackLink />
       <div className="flex flex-col gap-2">
-        <h1 className="text-3xl leading-tight">{title.toLowerCase()}</h1>
+        <h1 className="text-title">{title.toLowerCase()}</h1>
         <p className="text-muted">{tagline}</p>
       </div>
     </header>
