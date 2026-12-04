@@ -2,7 +2,7 @@ import { pages } from "@/utils/metadata";
 import { BackLink } from "./back-link";
 
 interface ChapterOpenerProps {
-  page: "jukebox" | "gallery" | "library";
+  page: keyof typeof pages;
 }
 
 export function ChapterOpener({ page }: ChapterOpenerProps): React.ReactNode {

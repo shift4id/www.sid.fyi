@@ -23,5 +23,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: `${clientEnv.WEBSITE_URL}/colors`,
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
   ];
 }

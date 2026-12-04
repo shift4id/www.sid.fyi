@@ -35,8 +35,7 @@ const interests: Interest[] = [
   },
 ];
 
-const inline =
-  "decoration-accent hover:text-accent focus-visible:text-accent focus-underline underline underline-offset-4 transition";
+const inline = "text-accent hover:underline focus-underline underline-offset-4";
 
 const email = (
   <Link className={inline} href="mailto:hi@sid.fyi">
@@ -47,14 +46,17 @@ const email = (
 export default function Home(): React.ReactNode {
   return (
     <Page>
-      <h1 className="sr-only">{fullName}</h1>
+      <h1 className="text-5xl leading-none tracking-tight text-balance sm:text-7xl">
+        {fullName.toLowerCase()}
+      </h1>
       <Introduction
         aside={<Cabinet />}
         interests={interests}
         intro={
           <>
             <p>
-              hey, i’m siddharth! an engineer born, raised, and still based in the bay area, ca
+              hey, i’m sid! an engineer born, raised, and still based in the bay
+              area, ca
               <LocalTime />.
             </p>
             <p>
@@ -65,8 +67,14 @@ export default function Home(): React.ReactNode {
               .
             </p>
             <p>
-              i build by two rules, borrowed from people who did it better: dieter rams’ “less, but
-              better” and louis sullivan’s “form follows function.” still working on both.
+              i build by two rules, borrowed from people who did it better:
+              dieter rams’ “less, but better” and louis sullivan’s “form follows
+              function.” still working on both. i’m also a little too into fonts
+              and{" "}
+              <Link className={inline} href="/colors">
+                colors
+              </Link>
+              .
             </p>
           </>
         }

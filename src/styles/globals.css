@@ -4,7 +4,7 @@
   --color-cosmic-latte: #fff8e7; /* Johns Hopkins, 2002: the average color of all the light in the universe */
   --color-eigengrau: #16161d; /* Gustav Fechner, 1860: the dark gray the eye sees when there is no light at all */
   --color-middle-gray: #767676; /* photography: the 18% gray card a light meter aims for, Zone V in Ansel Adams' Zone System */
-  --color-klein-blue: #002fa7; /* Yves Klein, 1960: International Klein Blue, ultramarine kept matte */
+  --color-international-orange: #c0362c; /* Irving Morrow, 1935: the Golden Gate Bridge, kept from its primer */
   --color-tiffany-blue: #81d8d0; /* Tiffany, 1845: the Blue Book cover, now Pantone 1837 */
 
   --color-background: var(--color-cosmic-latte);
@@ -14,7 +14,7 @@
   --color-muted: color-mix(in srgb, var(--color-middle-gray) 90%, var(--color-eigengrau));
   --color-rule: color-mix(in srgb, var(--color-middle-gray) 30%, var(--color-background));
 
-  --color-accent: var(--color-klein-blue);
+  --color-accent: var(--color-international-orange);
   --color-highlight: var(--color-tiffany-blue);
 
   /* the one ink every drawing is made of: opaque, so crossing strokes never darken */

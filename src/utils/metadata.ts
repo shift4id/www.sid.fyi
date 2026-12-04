@@ -22,6 +22,11 @@ export const pages = {
     description: "Books I keep coming back to.",
     tagline: "books i keep coming back to.",
   },
+  colors: {
+    title: "Colors",
+    description: "Why everything here is the color it is.",
+    tagline: "why everything here is the color it is.",
+  },
 } as const;
 
 interface PageMetadataOptions {
