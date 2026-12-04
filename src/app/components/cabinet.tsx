@@ -1,3 +1,4 @@
+import { face, Pages, Spine, SpineBand } from "@/components/book";
 import { Deck } from "@/components/deck";
 import { Link } from "@/components/link";
 import { photos } from "@/constants/photos";
@@ -17,7 +18,7 @@ function Film(): React.ReactNode {
       aria-hidden
       className={cn(
         styles.film,
-        "border-ink bg-background absolute inset-0 overflow-hidden border",
+        "sprockets border-ink bg-background absolute inset-0 overflow-hidden border",
       )}
     >
       <span className="ease-slide absolute inset-x-0 inset-y-1/5 flex gap-1 px-1.5 transition-transform duration-800 group-hover:-translate-x-3/10 group-focus-visible:-translate-x-3/10 motion-reduce:transition-none">
@@ -35,7 +36,6 @@ function Film(): React.ReactNode {
 }
 
 const books = ["left", "right"];
-const face = "absolute top-0 h-full backface-hidden";
 
 function Shelf(): React.ReactNode {
   return (
@@ -49,16 +49,10 @@ function Shelf(): React.ReactNode {
             )}
           >
             <span className={cn(styles.cover, face, "border-ink inset-x-0 border")} />
-            <span
-              className={cn(
-                styles.spine,
-                face,
-                "border-ink bg-background left-0 origin-left border",
-              )}
-            >
-              <span className="bg-highlight border-ink absolute inset-x-0 bottom-1/20 h-1/10 border-y" />
-            </span>
-            <span className={cn(styles.pages, face, "border-ink right-0 origin-right border-y")} />
+            <Spine>
+              <SpineBand />
+            </Spine>
+            <Pages />
           </span>
         </span>
       ))}

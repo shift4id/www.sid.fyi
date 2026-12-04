@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { colors } from "@/constants/theme";
+import { fullName } from "./metadata";
 
 const monogram = "SA";
 
@@ -64,3 +65,10 @@ export async function renderMonogram({
     },
   );
 }
+
+export const shareImageSize = { width: 1200, height: 630 };
+
+export const shareImageAlt = (path?: string): string => (path ? `${fullName}: ${path}` : fullName);
+
+export const renderShareImage = (path?: string): Promise<ImageResponse> =>
+  renderMonogram({ ...shareImageSize, fontSize: 240, path });

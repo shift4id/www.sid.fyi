@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/utils/cn";
+import { scrollBehavior } from "@/utils/motion";
 
 type RailProps = React.PropsWithChildren<{
   label: string;
@@ -39,25 +40,8 @@ export function Rail({ label, className, busy = false, children }: RailProps): R
 
   const page = (direction: 1 | -1): void => {
     const el = ref.current;
-    if (!el) return;
-    const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: smooth ? "smooth" : "auto" });
+    el?.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: scrollBehavior() });
   };
-
-  const row = (
-    <section
-      ref={ref}
-      aria-busy={busy}
-      aria-label={label}
-      className={cn(
-        "-mx-gutter px-gutter scroll-px-gutter flex snap-x snap-mandatory scrollbar-none items-end overflow-x-auto overscroll-x-contain *:flex-none",
-        busy && "touch-pan-y overflow-x-hidden",
-        className,
-      )}
-    >
-      {children}
-    </section>
-  );
 
   return (
     <div className="flex flex-col gap-3">
@@ -84,7 +68,18 @@ export function Rail({ label, className, busy = false, children }: RailProps): R
         </div>
       )}
 
-      {row}
+      <section
+        ref={ref}
+        aria-busy={busy}
+        aria-label={label}
+        className={cn(
+          "-mx-gutter px-gutter scroll-px-gutter flex snap-x snap-mandatory scrollbar-none items-end overflow-x-auto overscroll-x-contain *:flex-none",
+          busy && "touch-pan-y overflow-x-hidden",
+          className,
+        )}
+      >
+        {children}
+      </section>
     </div>
   );
 }

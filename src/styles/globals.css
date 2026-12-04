@@ -110,6 +110,34 @@
   @apply text-muted hover:text-accent focus-visible:text-accent focus-underline transition;
 }
 
+@utility sprockets {
+  --hole-end: calc(var(--hole-x) + var(--hole-w));
+  --hole: repeating-linear-gradient(
+    90deg,
+    transparent 0 var(--hole-x),
+    var(--color-background) var(--hole-x) var(--hole-end),
+    transparent var(--hole-end) var(--pitch)
+  );
+  --edge: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(var(--hole-x) - 1px),
+    var(--color-ink) calc(var(--hole-x) - 1px) calc(var(--hole-end) + 1px),
+    transparent calc(var(--hole-end) + 1px) var(--pitch)
+  );
+  background-image: var(--hole), var(--hole), var(--edge), var(--edge);
+  background-position:
+    0 var(--hole-y),
+    0 calc(100% - var(--hole-y)),
+    0 calc(var(--hole-y) - 1px),
+    0 calc(100% - var(--hole-y) + 1px);
+  background-size:
+    100% var(--hole-h),
+    100% var(--hole-h),
+    100% calc(var(--hole-h) + 2px),
+    100% calc(var(--hole-h) + 2px);
+  background-repeat: no-repeat;
+}
+
 @utility paused {
   animation-play-state: paused;
 }

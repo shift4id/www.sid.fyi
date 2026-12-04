@@ -35,10 +35,8 @@ const interests: Interest[] = [
   },
 ];
 
-const inline = "link-inline";
-
 const email = (
-  <Link className={inline} href="mailto:hi@sid.fyi">
+  <Link className="link-inline" href="mailto:hi@sid.fyi">
     hi@sid.fyi
   </Link>
 );
@@ -58,7 +56,7 @@ export default function Home(): React.ReactNode {
             </p>
             <p>
               i’m currently a member of technical staff at{" "}
-              <Link className={inline} href="https://ode.com" target="_blank">
+              <Link className="link-inline" href="https://ode.com" target="_blank">
                 ode with anthropic
               </Link>
               . i work on applied ai{" "}
@@ -68,7 +66,7 @@ export default function Home(): React.ReactNode {
             <p>
               i draw inspiration from dieter rams’ “less, but better” and louis sullivan’s “form
               follows function.” still working on both. i’m also a little too into fonts and{" "}
-              <Link className={inline} href="/colors">
+              <Link className="link-inline" href="/colors">
                 colors
               </Link>
               .

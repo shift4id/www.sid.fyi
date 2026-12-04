@@ -3,16 +3,16 @@ import { ChapterOpener } from "@/components/chapter-opener";
 import { Page } from "@/components/page";
 import { clientEnv } from "@/constants/env";
 import { photos } from "@/constants/photos";
-import { pageMetadata, pages } from "@/utils/metadata";
+import { chapterMetadata } from "@/utils/metadata";
 import { FilmStrip } from "./components/film-strip";
 
-export const metadata: Metadata = pageMetadata({ ...pages.gallery, path: "/gallery" });
+export const metadata: Metadata = chapterMetadata("gallery");
 
 export default function Gallery(): React.ReactNode {
   return (
     <Page>
       <ChapterOpener page="gallery" />
-      <FilmStrip baseUrl={`${String(clientEnv.CDN_URL)}/photos`} photos={photos} />
+      <FilmStrip baseUrl={`${clientEnv.CDN_URL}/photos`} photos={photos} />
     </Page>
   );
 }

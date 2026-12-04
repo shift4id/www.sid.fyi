@@ -29,6 +29,25 @@ export const pages = {
   },
 } as const;
 
+export type Chapter = keyof typeof pages;
+
+export function shareMetadata(
+  title: string,
+  description: string,
+  url: string,
+): Pick<Metadata, "openGraph" | "twitter"> {
+  return {
+    openGraph: { type: "website", url, siteName: fullName, title, description },
+    twitter: {
+      card: "summary_large_image",
+      site: twitterHandle,
+      creator: twitterHandle,
+      title,
+      description,
+    },
+  };
+}
+
 interface PageMetadataOptions {
   title: string;
   description: string;
@@ -42,13 +61,9 @@ export function pageMetadata({ title, description, path }: PageMetadataOptions):
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", url: path, siteName: fullName, title: shareTitle, description },
-    twitter: {
-      card: "summary_large_image",
-      site: twitterHandle,
-      creator: twitterHandle,
-      title: shareTitle,
-      description,
-    },
+    ...shareMetadata(shareTitle, description, path),
   };
 }
+
+export const chapterMetadata = (page: Chapter): Metadata =>
+  pageMetadata({ ...pages[page], path: `/${page}` });

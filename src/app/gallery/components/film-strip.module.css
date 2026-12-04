@@ -9,30 +9,11 @@ section.reel {
 }
 
 .strip {
-  --hole: repeating-linear-gradient(
-    90deg,
-    transparent 0 7px,
-    var(--color-background) 7px 13px,
-    transparent 13px 20px
-  );
-  --edge: repeating-linear-gradient(
-    90deg,
-    transparent 0 6px,
-    var(--color-ink) 6px 14px,
-    transparent 14px 20px
-  );
-  background-image: var(--hole), var(--hole), var(--edge), var(--edge);
-  background-position:
-    0 9px,
-    0 calc(100% - 9px),
-    0 8px,
-    0 calc(100% - 8px);
-  background-size:
-    100% 6px,
-    100% 6px,
-    100% 8px,
-    100% 8px;
-  background-repeat: no-repeat;
+  --pitch: 20px;
+  --hole-x: 7px;
+  --hole-w: 6px;
+  --hole-y: 9px;
+  --hole-h: 6px;
 }
 
 .print {

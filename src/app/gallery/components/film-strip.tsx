@@ -5,9 +5,16 @@ import { useEffect, useRef, useState } from "react";
 import { Rail } from "@/components/rail";
 import type { Photo } from "@/constants/photos";
 import { cn } from "@/utils/cn";
+import { halve } from "@/utils/halve";
 import styles from "./film-strip.module.css";
 
 const FIRST_SCREEN = 6;
+const SWIPE = 48;
+
+const turn =
+  (count: number, by: number) =>
+  (i: number): number =>
+    (i + by + count) % count;
 
 const markLoaded = (event: React.SyntheticEvent<HTMLImageElement>): void => {
   event.currentTarget.dataset.loaded = "true";
@@ -26,63 +33,48 @@ interface FilmStripProps {
 export function FilmStrip({ photos, baseUrl }: FilmStripProps): React.ReactNode {
   const src = (photo: Photo): string => `${baseUrl}/${String(photo.id)}.jpeg`;
   const dialog = useRef<HTMLDialogElement>(null);
-  const [open, setOpen] = useState(0);
-  const photo = photos[open];
-  const numbered = photos.map((p, i) => ({ photo: p, n: i + 1 }));
-  const half = Math.ceil(numbered.length / 2);
-  const strips = [numbered.slice(0, half), numbered.slice(half)];
-
   const frames = useRef<(HTMLButtonElement | null)[]>([]);
-  const current = useRef(0);
-  useEffect(() => {
-    current.current = open;
-  }, [open]);
+  const [open, setOpen] = useState(0);
+  const count = photos.length;
+  const photo = photos[open];
+  const strips = halve(photos.map((p, i) => ({ photo: p, n: i + 1 })));
 
   const show = (i: number): void => {
     setOpen(i);
     dialog.current?.showModal();
   };
-  const step = (by: number): void => setOpen((i) => (i + by + photos.length) % photos.length);
 
   useEffect(() => {
     const el = dialog.current;
     if (!el) return;
-    const onKey = (event: KeyboardEvent): void => {
-      if (event.key === "ArrowLeft") setOpen((i) => (i - 1 + photos.length) % photos.length);
-      if (event.key === "ArrowRight") setOpen((i) => (i + 1) % photos.length);
-    };
+    const controller = new AbortController();
+    const listen = <K extends keyof HTMLElementEventMap>(
+      type: K,
+      listener: (event: HTMLElementEventMap[K]) => void,
+    ): void => el.addEventListener(type, listener, { signal: controller.signal });
+
     let startX: number | null = null;
     let swiped = false;
-    const onDown = (event: PointerEvent): void => {
+    listen("keydown", (event) => {
+      if (event.key === "ArrowLeft") setOpen(turn(count, -1));
+      if (event.key === "ArrowRight") setOpen(turn(count, 1));
+    });
+    listen("pointerdown", (event) => {
       startX = event.clientX;
       swiped = false;
-    };
-    const onUp = (event: PointerEvent): void => {
+    });
+    listen("pointerup", (event) => {
       if (startX === null) return;
       const dx = event.clientX - startX;
       startX = null;
-      if (Math.abs(dx) < 48) return;
-      swiped = true;
-      setOpen((i) => (i + (dx < 0 ? 1 : -1) + photos.length) % photos.length);
-    };
-    const onClick = (event: MouseEvent): void => {
-      if (swiped) return;
-      if (event.target === el) el.close();
-    };
-    const onClose = (): void => frames.current[current.current]?.focus();
-    el.addEventListener("keydown", onKey);
-    el.addEventListener("pointerdown", onDown);
-    el.addEventListener("pointerup", onUp);
-    el.addEventListener("click", onClick);
-    el.addEventListener("close", onClose);
-    return () => {
-      el.removeEventListener("keydown", onKey);
-      el.removeEventListener("pointerdown", onDown);
-      el.removeEventListener("pointerup", onUp);
-      el.removeEventListener("click", onClick);
-      el.removeEventListener("close", onClose);
-    };
-  }, [photos.length]);
+      swiped = Math.abs(dx) >= SWIPE;
+      if (swiped) setOpen(turn(count, dx < 0 ? 1 : -1));
+    });
+    listen("click", (event) => {
+      if (!swiped && event.target === el) el.close();
+    });
+    return () => controller.abort();
+  }, [count]);
 
   return (
     <>
@@ -93,7 +85,7 @@ export function FilmStrip({ photos, baseUrl }: FilmStripProps): React.ReactNode 
               key={s === 0 ? "top" : "bottom"}
               className={cn(
                 styles.strip,
-                "border-ink bg-background flex w-max items-start gap-2 border px-2 pt-7 pb-6",
+                "sprockets border-ink bg-background flex w-max items-start gap-2 border px-2 pt-7 pb-6",
               )}
             >
               <span
@@ -103,7 +95,7 @@ export function FilmStrip({ photos, baseUrl }: FilmStripProps): React.ReactNode 
               {strip.map(({ photo: p, n }, i) => (
                 <figure key={p.id} className="flex-none snap-start">
                   <button
-                    aria-label={`Enlarge photo ${String(n)} of ${String(photos.length)}`}
+                    aria-label={`Enlarge photo ${String(n)} of ${String(count)}`}
                     className="border-ink bg-background relative block h-(--frame-h) cursor-zoom-in overflow-hidden border"
                     onClick={() => show(n - 1)}
                     ref={(el) => {
@@ -132,7 +124,8 @@ export function FilmStrip({ photos, baseUrl }: FilmStripProps): React.ReactNode 
 
       <dialog
         ref={dialog}
-        aria-label={`Photo ${String(open + 1)} of ${String(photos.length)}`}
+        aria-label={`Photo ${String(open + 1)} of ${String(count)}`}
+        onClose={() => frames.current[open]?.focus()}
         className="ease-out-expo backdrop:ease-out-expo backdrop:bg-background/95 m-0 hidden h-dvh max-h-none w-screen max-w-none touch-pan-y flex-col items-center gap-5 border-0 bg-transparent px-4 py-6 opacity-0 transition-all transition-discrete duration-250 backdrop:opacity-0 backdrop:transition-all backdrop:transition-discrete backdrop:duration-250 open:flex open:opacity-100 open:backdrop:opacity-100 motion-reduce:transition-none motion-reduce:backdrop:transition-none starting:open:opacity-0 starting:open:backdrop:opacity-0"
       >
         {photo ? (
@@ -155,7 +148,7 @@ export function FilmStrip({ photos, baseUrl }: FilmStripProps): React.ReactNode 
           </figure>
         ) : null}
         <div className="text-meta flex items-center gap-5">
-          <button className={control} onClick={() => step(-1)} type="button">
+          <button className={control} onClick={() => setOpen(turn(count, -1))} type="button">
             &larr; prev
           </button>
           <span
@@ -163,13 +156,13 @@ export function FilmStrip({ photos, baseUrl }: FilmStripProps): React.ReactNode 
             className={cn(styles.count, "text-muted text-center tabular-nums")}
           >
             <span aria-hidden>
-              {open + 1} / {photos.length}
+              {open + 1} / {count}
             </span>
             <span className="sr-only">
-              photo {open + 1} of {photos.length}
+              photo {open + 1} of {count}
             </span>
           </span>
-          <button className={control} onClick={() => step(1)} type="button">
+          <button className={control} onClick={() => setOpen(turn(count, 1))} type="button">
             next &rarr;
           </button>
           <button

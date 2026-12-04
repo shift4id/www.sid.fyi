@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import { face, Pages, Spine, SpineBand } from "@/components/book";
 import { Rail } from "@/components/rail";
 import type { Book } from "@/lib/notion";
 import { cn } from "@/utils/cn";
+import { halve } from "@/utils/halve";
+import { scrollBehavior } from "@/utils/motion";
 import styles from "./book-row.module.css";
 
 const placeholders = Array.from({ length: 28 }, (_, i) => `placeholder-${String(i)}`);
@@ -12,18 +15,11 @@ interface BookRowProps {
   books?: Book[];
 }
 
-function shelve<T>(items: T[]): [T[], T[]] {
-  const half = Math.ceil(items.length / 2);
-  return [items.slice(0, half), items.slice(half)];
-}
-
-const face = "absolute top-0 h-full backface-hidden";
 const object =
   "ease-out-expo relative block size-full transition-transform duration-600 transform-3d motion-reduce:transition-none";
 const lid =
   "ease-out-expo absolute inset-0 origin-left transition-transform duration-700 transform-3d motion-reduce:transition-none";
 const cover = cn(face, "border-ink text-foreground inset-x-0 border");
-const spine = cn(face, "border-ink bg-background text-foreground left-0 origin-left border");
 
 interface BookObjectProps {
   book: Book;
@@ -93,21 +89,11 @@ function BookObject({ book, open, onToggle }: BookObjectProps): React.ReactNode 
             className={cn(styles.endpaper, face, "border-ink inset-x-0 border border-r-0")}
           />
         </span>
-        <span
-          aria-hidden
-          className={cn(
-            styles.spine,
-            spine,
-            "flex items-center justify-center overflow-hidden pt-4 pb-12",
-          )}
-        >
-          <span className="max-h-full truncate">{book.title}</span>
-          <span className="bg-highlight border-ink absolute inset-x-0 bottom-1/20 h-1/10 border-y" />
-        </span>
-        <span
-          aria-hidden
-          className={cn(styles.pages, face, "border-ink right-0 origin-right border-y")}
-        />
+        <Spine className="text-foreground flex items-center justify-center overflow-hidden pt-4 pb-12">
+          <span className={cn(styles.label, "max-h-full truncate")}>{book.title}</span>
+          <SpineBand />
+        </Spine>
+        <Pages />
       </span>
     </button>
   );
@@ -121,7 +107,7 @@ function Placeholder(): React.ReactNode {
         <span className={cn(styles.lid, lid)}>
           <span className={cn(styles.cover, cover, pulse)} />
         </span>
-        <span className={cn(styles.spine, spine, pulse, "flex")} />
+        <Spine className={pulse} />
       </span>
     </span>
   );
@@ -147,27 +133,25 @@ export function BookRow({ books }: BookRowProps): React.ReactNode {
   }, [openId]);
 
   const shelves = books
-    ? shelve(books).map((shelf) =>
+    ? halve(books).map((shelf) =>
         shelf.map((book) => (
           <BookObject
             key={book.id}
             book={book}
             onToggle={(el) => {
-              if (openId !== book.id) {
-                const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+              if (openId !== book.id)
                 el.scrollIntoView({
-                  behavior: reduce ? "auto" : "smooth",
+                  behavior: scrollBehavior(),
                   block: "nearest",
                   inline: "nearest",
                 });
-              }
               setOpenId((id) => (id === book.id ? null : book.id));
             }}
             open={openId === book.id}
           />
         )),
       )
-    : shelve(placeholders).map((shelf) => shelf.map((id) => <Placeholder key={id} />));
+    : halve(placeholders).map((shelf) => shelf.map((id) => <Placeholder key={id} />));
 
   return (
     <Rail busy={!books} className={cn(styles.row, "pb-4")} label="Books">

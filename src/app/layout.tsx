@@ -7,7 +7,7 @@ import { clientEnv } from "@/constants/env";
 import { colors } from "@/constants/theme";
 import { cn } from "@/utils/cn";
 import "@/styles/globals.css";
-import { siteDescription as description, fullName as name } from "@/utils/metadata";
+import { siteDescription as description, fullName as name, shareMetadata } from "@/utils/metadata";
 
 const { WEBSITE_URL } = clientEnv;
 
@@ -32,14 +32,7 @@ export const metadata: Metadata = {
   referrer: "origin",
   creator: name,
   publisher: name,
-  openGraph: { type: "website", url: WEBSITE_URL, siteName: name, title: name, description },
-  twitter: {
-    card: "summary_large_image",
-    site: "@shift4id",
-    creator: "@shift4id",
-    title: name,
-    description,
-  },
+  ...shareMetadata(name, description, WEBSITE_URL),
   category: "personal",
 };
 

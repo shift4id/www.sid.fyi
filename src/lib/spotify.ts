@@ -9,7 +9,7 @@ const {
 } = serverEnv;
 
 const authorization = Buffer.from(`${clientId}:${clientSecret}`).toString("base64");
-const TOKEN_URL = `https://accounts.spotify.com/api/token`;
+const TOKEN_URL = "https://accounts.spotify.com/api/token";
 const BASE_URL = "https://api.spotify.com/v1/me";
 
 const CURRENTLY_PLAYING_URL = `${BASE_URL}/player/currently-playing`;
@@ -22,34 +22,30 @@ const TOP_PARAMS = new URLSearchParams({
 
 interface SpotifyItem {
   id: string;
-  images: { url: string }[];
+  name: string;
   external_urls: { spotify: string };
 }
 
-interface SpotifyArtist extends SpotifyItem {
-  name: string;
+interface SpotifyImages {
+  images: { url: string }[];
 }
 
+type SpotifyArtist = SpotifyItem & SpotifyImages;
+
 interface SpotifySong extends SpotifyItem {
-  name: string;
-  album: { images: { url: string }[] };
+  album: SpotifyImages;
   artists: { name: string }[];
 }
 
-interface Item {
+export interface Profile {
   id: string;
   name: string;
   image?: string;
   url: string;
 }
 
-export interface Profile extends Item {
-  type: "profile";
-}
-
-export interface Song extends Item {
+export interface Song extends Profile {
   artist: string;
-  type: "song";
 }
 
 async function getAccessToken(): Promise<string> {
@@ -81,26 +77,16 @@ async function getAccessToken(): Promise<string> {
   return accessToken;
 }
 
-function mapArtist(item: SpotifyArtist): Profile {
-  return {
-    id: item.id,
-    name: item.name,
-    image: item.images[0].url,
-    url: item.external_urls.spotify,
-    type: "profile",
-  };
+function mapItem(item: SpotifyItem, { images }: SpotifyImages): Profile {
+  return { id: item.id, name: item.name, image: images[0].url, url: item.external_urls.spotify };
 }
 
-function mapSong(item: SpotifySong): Song {
-  return {
-    id: item.id,
-    name: item.name,
-    image: item.album.images[0].url,
-    artist: item.artists.map(({ name }) => name).join(", "),
-    url: item.external_urls.spotify,
-    type: "song",
-  };
-}
+const mapArtist = (item: SpotifyArtist): Profile => mapItem(item, item);
+
+const mapSong = (item: SpotifySong): Song => ({
+  ...mapItem(item, item.album),
+  artist: item.artists.map(({ name }) => name).join(", "),
+});
 
 async function fetcher<T>(url: string): Promise<T> {
   return fetch(url, {

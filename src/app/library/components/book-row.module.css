@@ -37,15 +37,12 @@ section.row {
 .lid {
   transform: translateZ(calc(var(--d) / 2));
 }
-.book[aria-expanded="true"] .object {
+.book:is(:hover, :focus-visible, [aria-expanded="true"]) .object {
   transform: translateX(0) rotateY(0deg);
 }
 .book[aria-expanded="true"] .lid {
   transform: translateZ(calc(var(--d) / 2)) rotateY(-105deg);
   transition-delay: 0.12s;
-}
-.book:is(:hover, :focus-visible):not([aria-expanded="true"]) .object {
-  transform: translateX(0) rotateY(0deg);
 }
 .book:is(:hover, :focus-visible):not([aria-expanded="true"]) .lid {
   transform: translateZ(calc(var(--d) / 2)) rotateY(-20deg);
@@ -97,20 +94,8 @@ section.row {
   margin-bottom: -0.2em;
 }
 
-.spine {
-  width: var(--d);
-  transform: translateZ(calc(var(--d) / -2)) rotateY(-90deg);
-}
-.spine > span:first-child {
+.label {
   writing-mode: vertical-rl;
   line-height: 1.5;
   font-size: calc(var(--h) / 20);
-}
-
-.pages {
-  width: var(--d);
-  background:
-    repeating-linear-gradient(90deg, transparent 0 2px, var(--color-ink) 2px 3px),
-    var(--color-background);
-  transform: translateZ(calc(var(--d) / -2)) rotateY(90deg);
 }

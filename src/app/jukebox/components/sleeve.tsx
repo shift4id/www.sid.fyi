@@ -1,18 +1,18 @@
 import { Grooves } from "@/components/deck";
-import { Link } from "@/components/link";
 import type { Song } from "@/lib/spotify";
 import { cn } from "@/utils/cn";
+import { Entry } from "./entry";
 
 interface SleeveProps {
-  song?: Song;
+  item?: Song;
   position: number;
 }
 
-export function Sleeve({ song, position }: SleeveProps): React.ReactNode {
+export function Sleeve({ item: song, position }: SleeveProps): React.ReactNode {
   const art = song?.image ? { backgroundImage: `url(${song.image})` } : undefined;
 
-  const body = (
-    <>
+  return (
+    <Entry detail={song?.artist ?? null} href={song?.url} name={song?.name} position={position}>
       <span className="relative size-16 shrink-0">
         <span
           aria-hidden
@@ -32,23 +32,6 @@ export function Sleeve({ song, position }: SleeveProps): React.ReactNode {
           style={art}
         />
       </span>
-      <span className="flex min-w-0 flex-col">
-        <span className="text-muted text-meta tabular-nums">{position}</span>
-        <span className="group-hover:text-accent group-focus-visible:text-accent truncate leading-tight transition">
-          {song?.name ?? " "}
-        </span>
-        <span className="text-muted text-small truncate italic">{song?.artist ?? " "}</span>
-      </span>
-    </>
-  );
-
-  const className = "group flex items-center gap-5 focus-visible:outline-none";
-
-  return song ? (
-    <Link className={className} href={song.url} target="_blank">
-      {body}
-    </Link>
-  ) : (
-    <div className={className}>{body}</div>
+    </Entry>
   );
 }

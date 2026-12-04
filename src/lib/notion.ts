@@ -13,7 +13,6 @@ export interface Book {
   author: string;
   image: string;
   summary: string;
-  type: "book";
 }
 
 function getBookData(page: Page): Book {
@@ -25,7 +24,6 @@ function getBookData(page: Page): Book {
     summary: (page.properties.Summary as { rich_text: RichText[] }).rich_text
       .map((t) => t.text.content)
       .join(""),
-    type: "book",
   };
 }
 

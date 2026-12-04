@@ -1,6 +1,5 @@
 import { cn } from "@/utils/cn";
 
-/** `hover` spins only while the parent link (a `group`) is hovered or focused. */
 type DeckState = "idle" | "playing" | "hover";
 
 const spin = {
@@ -23,7 +22,6 @@ const point = (r: number, deg: number): string => {
   const rad = (deg * Math.PI) / 180;
   return `${(50 + r * Math.cos(rad)).toFixed(2)} ${(50 + r * Math.sin(rad)).toFixed(2)}`;
 };
-/** Rings from label to rim, each broken twice by the glare. */
 const rings = (count: number): string[] => {
   const step = 28 / (count - 1);
   return Array.from({ length: count }, (_, i) => {
@@ -35,12 +33,10 @@ const rings = (count: number): string[] => {
 };
 
 interface GroovesProps {
-  /** fewer on small records, so the rings stay apart */
   count?: number;
   className?: string;
 }
 
-/** Grooves as strokes: one line weight at any size. */
 export function Grooves({ count = 9, className }: GroovesProps): React.ReactNode {
   return (
     <svg
@@ -59,13 +55,11 @@ export function Grooves({ count = 9, className }: GroovesProps): React.ReactNode
 
 interface DeckProps {
   state: DeckState;
-  /** album art for the record's label */
   image?: string;
   loading?: boolean;
   className?: string;
 }
 
-/** Shared by the home page's jukebox tile and the jukebox page. */
 export function Deck({ state, image, loading, className }: DeckProps): React.ReactNode {
   const spinning = cn("motion-safe:animate-spin-slow motion-safe:paused", spin[state]);
   return (

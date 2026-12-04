@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { ChapterOpener } from "@/components/chapter-opener";
 import { Page } from "@/components/page";
-import { pageMetadata, pages } from "@/utils/metadata";
+import { chapterMetadata } from "@/utils/metadata";
 
-export const metadata: Metadata = pageMetadata({ ...pages.colors, path: "/colors" });
+export const metadata: Metadata = chapterMetadata("colors");
 
 interface Color {
   token: string;

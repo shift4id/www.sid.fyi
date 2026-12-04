@@ -11,7 +11,6 @@ async function fetchNowPlaying(): Promise<Song | null> {
     .catch(() => null);
 }
 
-/** `undefined` while loading, `null` when nothing is playing. */
 export function useNowPlaying(): Song | null | undefined {
   const [song, setSong] = useState<Song | null>();
 

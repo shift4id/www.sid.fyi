@@ -1,11 +1,12 @@
 import type { ImageResponse } from "next/og";
-import { fullName } from "@/utils/metadata";
-import { renderMonogram } from "@/utils/og";
+import { renderShareImage, shareImageAlt, shareImageSize } from "@/utils/og";
 
-export const alt = `${fullName}: /gallery`;
-export const size = { width: 1200, height: 630 };
+const path = "/gallery";
+
+export const alt = shareImageAlt(path);
+export const size = shareImageSize;
 export const contentType = "image/png";
 
 export default function OpengraphImage(): Promise<ImageResponse> {
-  return renderMonogram({ ...size, fontSize: 240, path: "/gallery" });
+  return renderShareImage(path);
 }

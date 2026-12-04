@@ -1,32 +1,24 @@
 import type { MetadataRoute } from "next";
 import { clientEnv } from "@/constants/env";
 
+type Route = [
+  path: string,
+  changeFrequency: "hourly" | "weekly" | "monthly" | "yearly",
+  priority: number,
+];
+
+const routes: Route[] = [
+  ["", "weekly", 1],
+  ["/gallery", "monthly", 0.8],
+  ["/jukebox", "hourly", 0.8],
+  ["/library", "weekly", 0.8],
+  ["/colors", "yearly", 0.5],
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: clientEnv.WEBSITE_URL,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${clientEnv.WEBSITE_URL}/gallery`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${clientEnv.WEBSITE_URL}/jukebox`,
-      changeFrequency: "hourly",
-      priority: 0.8,
-    },
-    {
-      url: `${clientEnv.WEBSITE_URL}/library`,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${clientEnv.WEBSITE_URL}/colors`,
-      changeFrequency: "yearly",
-      priority: 0.5,
-    },
-  ];
+  return routes.map(([path, changeFrequency, priority]) => ({
+    url: `${clientEnv.WEBSITE_URL}${path}`,
+    changeFrequency,
+    priority,
+  }));
 }
