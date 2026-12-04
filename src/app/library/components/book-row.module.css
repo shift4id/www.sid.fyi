@@ -1,0 +1,116 @@
+section.row {
+  scroll-padding-inline: calc(var(--spacing-gutter) + 0.75rem);
+  --headroom: calc(var(--book-h) / 4);
+  padding-top: var(--headroom);
+  margin-top: calc(1.5rem - var(--headroom));
+}
+.shelves {
+  gap: calc(var(--book-h) / 6);
+}
+.shelf {
+  gap: calc(var(--book-h) / 7.5);
+}
+
+.row,
+.book {
+  --book-h: clamp(12.5rem, 30dvh, 17.5rem);
+}
+.book {
+  --h: var(--book-h);
+  --w: calc(var(--h) * 2 / 3);
+  --d: calc(var(--h) / 7.5);
+  width: var(--w);
+  height: var(--h);
+  perspective: 1200px;
+  perspective-origin: 50% 100%;
+}
+@media (width < 40rem) {
+  .row,
+  .book {
+    --book-h: clamp(10rem, 24dvh, 13rem);
+  }
+}
+
+.object {
+  transform: translateX(0) rotateY(25deg);
+}
+.lid {
+  transform: translateZ(calc(var(--d) / 2));
+}
+.book[aria-expanded="true"] .object {
+  transform: translateX(0) rotateY(0deg);
+}
+.book[aria-expanded="true"] .lid {
+  transform: translateZ(calc(var(--d) / 2)) rotateY(-105deg);
+  transition-delay: 0.12s;
+}
+.book:is(:hover, :focus-visible):not([aria-expanded="true"]) .object {
+  transform: translateX(0) rotateY(0deg);
+}
+.book:is(:hover, :focus-visible):not([aria-expanded="true"]) .lid {
+  transform: translateZ(calc(var(--d) / 2)) rotateY(-20deg);
+}
+
+.endpaper {
+  background: var(--color-background);
+  transform: rotateY(180deg);
+}
+.page {
+  padding: calc(var(--h) / 10) calc(var(--h) / 12);
+  color: var(--color-eigengrau);
+  font-size: max(0.8rem, calc(var(--h) / 18));
+  line-height: 1.35;
+  background:
+    linear-gradient(
+      270deg,
+      transparent 0 2px,
+      var(--color-ink) 2px 3px,
+      transparent 3px 5px,
+      var(--color-ink) 5px 6px,
+      transparent 6px
+    ),
+    var(--color-background);
+  transform: translateZ(calc(var(--d) / 2 - 1px));
+}
+
+.cover {
+  padding: calc(var(--h) / 12) calc(var(--h) / 15) calc(var(--h) / 15) calc(var(--h) / 12);
+  background:
+    linear-gradient(90deg, transparent 0 5px, var(--color-ink) 5px 6px, transparent 6px),
+    var(--color-background);
+}
+.cover.art {
+  background:
+    var(--art) center / cover no-repeat,
+    var(--color-background);
+}
+.title {
+  font-size: calc(var(--h) / 12);
+  line-height: 1.1;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+.author {
+  padding-top: calc(var(--h) / 30);
+  font-size: max(0.7rem, calc(var(--h) / 20));
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+
+.spine {
+  width: var(--d);
+  transform: translateZ(calc(var(--d) / -2)) rotateY(-90deg);
+}
+.spine > span:first-child {
+  writing-mode: vertical-rl;
+  line-height: 1.5;
+  font-size: calc(var(--h) / 20);
+}
+
+.pages {
+  width: var(--d);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 2px, var(--color-ink) 2px 3px),
+    var(--color-background);
+  transform: translateZ(calc(var(--d) / -2)) rotateY(90deg);
+}
