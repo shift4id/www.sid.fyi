@@ -28,7 +28,6 @@ interface SpotifyItem {
 
 interface SpotifyArtist extends SpotifyItem {
   name: string;
-  followers: { total: number };
 }
 
 interface SpotifySong extends SpotifyItem {
@@ -45,7 +44,6 @@ interface Item {
 }
 
 export interface Profile extends Item {
-  followers: number;
   type: "profile";
 }
 
@@ -88,7 +86,6 @@ function mapArtist(item: SpotifyArtist): Profile {
     id: item.id,
     name: item.name,
     image: item.images[0].url,
-    followers: item.followers.total,
     url: item.external_urls.spotify,
     type: "profile",
   };

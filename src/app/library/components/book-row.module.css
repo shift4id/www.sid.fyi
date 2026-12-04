@@ -1,32 +1,19 @@
 section.row {
-  scroll-padding-inline: calc(var(--gutter) + 12px);
-  /* a cover swings toward the viewer and grows past the book's top; the rail clips,
-     so leave headroom and pull the row back up by the same amount */
+  scroll-padding-inline: calc(var(--spacing-gutter) + 0.75rem);
   --headroom: calc(var(--book-h) / 4);
   padding-top: var(--headroom);
-  margin-top: calc(24px - var(--headroom));
+  margin-top: calc(1.5rem - var(--headroom));
 }
 .shelves {
   gap: calc(var(--book-h) / 6);
 }
-
 .shelf {
-  --plank: 20px;
   gap: calc(var(--book-h) / 7.5);
-  padding: 0 12px var(--plank);
-}
-.shelf::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: var(--plank);
-  border: 1px solid var(--ink);
-  background: var(--surface);
 }
 
 .row,
 .book {
-  --book-h: clamp(200px, 30dvh, 280px);
+  --book-h: clamp(12.5rem, 30dvh, 17.5rem);
 }
 .book {
   --h: var(--book-h);
@@ -35,158 +22,91 @@ section.row {
   width: var(--w);
   height: var(--h);
   perspective: 1200px;
-  /* keeps the bottom edge flat on the shelf as the book turns */
   perspective-origin: 50% 100%;
 }
-@media (max-width: 639px) {
+@media (width < 40rem) {
   .row,
   .book {
-    --book-h: clamp(160px, 24dvh, 210px);
+    --book-h: clamp(10rem, 24dvh, 13rem);
   }
 }
 
 .object {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  /* the same functions in every state, so the shift and the turn ease together */
   transform: translateX(0) rotateY(25deg);
-  transition: transform 0.6s var(--ease-out-expo);
 }
-
-.cover,
-.spine,
-.pages,
-.endpaper,
-.page {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  backface-visibility: hidden;
-}
-
 .lid {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  transform-origin: left center;
   transform: translateZ(calc(var(--d) / 2));
-  transition: transform 0.7s var(--ease-out-expo);
 }
-/* fixed, not theme tokens: endpapers are always cream */
-.endpaper {
-  inset-inline: 0;
-  gap: calc(var(--h) / 30);
-  padding: calc(var(--h) / 10) calc(var(--h) / 12);
-  color: #202020;
-  font-size: max(12px, calc(var(--h) / 20));
-  line-height: 1.3;
-  background: linear-gradient(270deg, rgb(0 0 0 / 0.18) 0 3px, transparent 18%), hsl(40 25% 80%);
-  transform: rotateY(180deg);
-}
-.page {
-  inset-inline: 0;
-  padding: calc(var(--h) / 10) calc(var(--h) / 12);
-  color: #202020;
-  font-size: max(13px, calc(var(--h) / 18));
-  line-height: 1.35;
-  background: linear-gradient(90deg, rgb(0 0 0 / 0.12) 0 4px, transparent 14%), hsl(40 30% 90%);
-  transform: translateZ(calc(var(--d) / 2 - 1px));
-}
-.heading {
-  font-size: max(15px, calc(var(--h) / 15));
-  line-height: 1.15;
-}
-
 .book[aria-expanded="true"] .object {
-  transform: translateX(var(--shift, 0px)) rotateY(0deg);
+  transform: translateX(0) rotateY(0deg);
 }
 .book[aria-expanded="true"] .lid {
-  transform: translateZ(calc(var(--d) / 2)) rotateY(-155deg);
+  transform: translateZ(calc(var(--d) / 2)) rotateY(-120deg);
   transition-delay: 0.12s;
 }
 .book:is(:hover, :focus-visible):not([aria-expanded="true"]) .object {
   transform: translateX(0) rotateY(0deg);
 }
+/* hover lifts the cover: a hint that it opens */
 .book:is(:hover, :focus-visible):not([aria-expanded="true"]) .lid {
-  transform: translateZ(calc(var(--d) / 2)) rotateY(-14deg);
-  transition-delay: 0.15s;
+  transform: translateZ(calc(var(--d) / 2)) rotateY(-20deg);
+}
+
+.endpaper {
+  background: var(--color-background);
+  transform: rotateY(180deg);
+}
+.page {
+  padding: calc(var(--h) / 10) calc(var(--h) / 12);
+  color: var(--color-eigengrau);
+  font-size: max(0.8rem, calc(var(--h) / 18));
+  line-height: 1.35;
+  background:
+    linear-gradient(
+      270deg,
+      transparent 0 2px,
+      var(--color-ink) 2px 3px,
+      transparent 3px 5px,
+      var(--color-ink) 5px 6px,
+      transparent 6px
+    ),
+    var(--color-background);
+  transform: translateZ(calc(var(--d) / 2 - 1px));
 }
 
 .cover {
-  inset-inline: 0;
   padding: calc(var(--h) / 12) calc(var(--h) / 15) calc(var(--h) / 15) calc(var(--h) / 12);
-  border: 1px solid var(--ink);
-  color: var(--fg);
-  /* the hinge: one hairline where the cover folds */
   background:
-    linear-gradient(90deg, transparent 0 5px, var(--ink) 5px 6px, transparent 6px), var(--surface);
-}
-.cover.art {
-  background:
-    var(--art) center / cover no-repeat,
-    var(--surface);
+    linear-gradient(90deg, transparent 0 5px, var(--color-ink) 5px 6px, transparent 6px),
+    var(--color-background);
 }
 .title {
   font-size: calc(var(--h) / 12);
   line-height: 1.1;
-  /* room for descenders, which would be clipped */
   padding-bottom: 0.2em;
   margin-bottom: -0.2em;
 }
 .author {
   padding-top: calc(var(--h) / 30);
-  border-top: 1px solid var(--ink);
-  font-size: calc(var(--h) / 20);
+  font-size: max(0.7rem, calc(var(--h) / 20));
   padding-bottom: 0.2em;
   margin-bottom: -0.2em;
 }
 
 .spine {
-  left: 0;
   width: var(--d);
-  border: 1px solid var(--ink);
-  color: var(--fg);
-  background: var(--surface);
-  transform-origin: left center;
   transform: translateZ(calc(var(--d) / -2)) rotateY(-90deg);
 }
-.spine > span {
+.spine > span:first-child {
   writing-mode: vertical-rl;
-  /* a taller line box so descenders aren't clipped */
   line-height: 1.5;
   font-size: calc(var(--h) / 20);
 }
 
 .pages {
-  right: 0;
   width: var(--d);
-  border-block: 1px solid var(--ink);
   background:
-    repeating-linear-gradient(90deg, transparent 0 2px, var(--ink) 2px 3px), var(--surface);
-  transform-origin: right center;
+    repeating-linear-gradient(90deg, transparent 0 2px, var(--color-ink) 2px 3px),
+    var(--color-background);
   transform: translateZ(calc(var(--d) / -2)) rotateY(90deg);
-}
-
-.loading .cover,
-.loading .spine {
-  animation: pulse 1.6s ease-in-out infinite;
-}
-@keyframes pulse {
-  50% {
-    opacity: 0.5;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .object,
-  .lid {
-    transition: none;
-  }
-  .loading .cover,
-  .loading .spine {
-    animation: none;
-  }
 }

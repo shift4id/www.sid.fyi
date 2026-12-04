@@ -6,7 +6,6 @@ import type { Book } from "@/lib/notion";
 import { cn } from "@/utils/cn";
 import styles from "./book-row.module.css";
 
-/** 14 a shelf: enough to overflow a wide screen, so the row doesn't jump on load. */
 const placeholders = Array.from({ length: 28 }, (_, i) => `placeholder-${String(i)}`);
 
 interface BookRowProps {
@@ -17,6 +16,14 @@ function shelve<T>(items: T[]): [T[], T[]] {
   const half = Math.ceil(items.length / 2);
   return [items.slice(0, half), items.slice(half)];
 }
+
+const face = "absolute top-0 h-full backface-hidden";
+const object =
+  "ease-out-expo relative block size-full transition-transform duration-600 transform-3d motion-reduce:transition-none";
+const lid =
+  "ease-out-expo absolute inset-0 origin-left transition-transform duration-700 transform-3d motion-reduce:transition-none";
+const cover = cn(face, "border-ink text-foreground inset-x-0 border");
+const spine = cn(face, "border-ink bg-background text-foreground left-0 origin-left border");
 
 interface BookObjectProps {
   book: Book;
@@ -34,68 +41,65 @@ function BookObject({ book, open, onToggle }: BookObjectProps): React.ReactNode 
       aria-label={name}
       className={cn(
         styles.book,
-        "relative block flex-none cursor-pointer snap-start text-left aria-expanded:z-10",
+        "relative block flex-none cursor-pointer snap-start text-left focus-visible:outline-none aria-expanded:z-10",
       )}
       data-book
       onClick={(event) => onToggle(event.currentTarget)}
       type="button"
     >
-      <span className={styles.object}>
-        <span className={cn(styles.page, "flex flex-col justify-center text-pretty italic")}>
+      <span className={cn(styles.object, object)}>
+        <span
+          className={cn(
+            styles.page,
+            face,
+            "border-ink inset-x-0 flex flex-col justify-center border text-pretty italic",
+          )}
+        >
           <span id={summary}>{book.summary}</span>
         </span>
-        <span className={styles.lid}>
-          <span
-            className={cn(
-              styles.cover,
-              book.image && styles.art,
-              "flex flex-col justify-between text-left",
-            )}
-            style={
-              book.image ? ({ "--art": `url("${book.image}")` } as React.CSSProperties) : undefined
-            }
-          >
-            <span
-              className={cn(
-                styles.title,
-                "line-clamp-4 font-medium text-balance",
-                book.image && "sr-only",
-              )}
-            >
+        <span className={cn(styles.lid, lid)}>
+          <span className={cn(styles.cover, cover, "flex flex-col justify-between text-left")}>
+            <span className={cn(styles.title, "line-clamp-4 font-medium text-balance")}>
               {book.title}
             </span>
-            <span className={cn(styles.author, "line-clamp-2 italic", book.image && "sr-only")}>
+            <span className={cn(styles.author, "border-ink line-clamp-2 border-t italic")}>
               {book.author}
             </span>
           </span>
           <span
             aria-hidden
-            className={cn(styles.endpaper, "flex flex-col justify-center text-balance")}
-          >
-            <span className={styles.heading}>{book.title}</span>
-            <span className="italic">{book.author}</span>
-          </span>
+            className={cn(styles.endpaper, face, "border-ink inset-x-0 border border-r-0")}
+          />
         </span>
         <span
           aria-hidden
-          className={cn(styles.spine, "flex items-center justify-center overflow-hidden py-4")}
+          className={cn(
+            styles.spine,
+            spine,
+            "flex items-center justify-center overflow-hidden pt-4 pb-12",
+          )}
         >
           <span className="max-h-full truncate">{book.title}</span>
+          <span className="bg-highlight border-ink absolute inset-x-0 bottom-1/20 h-1/10 border-y" />
         </span>
-        <span aria-hidden className={styles.pages} />
+        <span
+          aria-hidden
+          className={cn(styles.pages, face, "border-ink right-0 origin-right border-y")}
+        />
       </span>
     </button>
   );
 }
 
 function Placeholder(): React.ReactNode {
+  const pulse = "animate-pulse motion-reduce:animate-none";
   return (
-    <span className={cn(styles.book, styles.loading, "relative block flex-none snap-start")}>
-      <span className={styles.object}>
-        <span className={styles.lid}>
-          <span className={styles.cover} />
+    <span className={cn(styles.book, "relative block flex-none snap-start")}>
+      <span className={cn(styles.object, object)}>
+        <span className={cn(styles.lid, lid)}>
+          <span className={cn(styles.cover, cover, pulse)} />
         </span>
-        <span className={cn(styles.spine, "flex")} />
+        <span className={cn(styles.spine, spine, pulse, "flex")} />
       </span>
     </span>
   );
@@ -127,11 +131,15 @@ export function BookRow({ books }: BookRowProps): React.ReactNode {
             key={book.id}
             book={book}
             onToggle={(el) => {
-              // the cover opens leftward; shift the book so the spread stays on screen
-              el.style.setProperty(
-                "--shift",
-                `${String(Math.max(0, el.offsetWidth + 8 - el.getBoundingClientRect().left))}px`,
-              );
+              // the cover is blank, so only the page needs to stay in view
+              if (openId !== book.id) {
+                const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+                el.scrollIntoView({
+                  behavior: reduce ? "auto" : "smooth",
+                  block: "nearest",
+                  inline: "nearest",
+                });
+              }
               setOpenId((id) => (id === book.id ? null : book.id));
             }}
             open={openId === book.id}
@@ -144,7 +152,13 @@ export function BookRow({ books }: BookRowProps): React.ReactNode {
     <Rail busy={!books} className={cn(styles.row, "pb-4")} label="Books">
       <div className={cn(styles.shelves, "flex flex-col")}>
         {shelves.map((shelf, i) => (
-          <div key={i === 0 ? "top" : "bottom"} className={cn(styles.shelf, "relative flex w-max")}>
+          <div
+            key={i === 0 ? "top" : "bottom"}
+            className={cn(
+              styles.shelf,
+              "after:border-ink after:bg-background relative flex w-max px-3 pb-5 after:absolute after:inset-x-0 after:bottom-0 after:h-5 after:-translate-y-px after:border",
+            )}
+          >
             {shelf}
           </div>
         ))}

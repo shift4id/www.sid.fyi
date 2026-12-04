@@ -23,7 +23,7 @@ export function useNowPlaying(): Song | null | undefined {
         if (active) setSong(next);
       });
     };
-    // poll only while visible, but always load once so a background tab isn't stuck loading
+
     const update = (): void => {
       if (document.visibilityState !== "hidden") load();
     };

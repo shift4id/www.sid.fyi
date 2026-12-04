@@ -1,19 +1,16 @@
-/* sprocket holes: an ink rectangle with a page-colored one inset 1px on top */
 .film {
   --hole: repeating-linear-gradient(
     90deg,
     transparent 0 5px,
-    var(--bg) 5px 8px,
+    var(--color-background) 5px 8px,
     transparent 8px 13px
   );
   --edge: repeating-linear-gradient(
     90deg,
     transparent 0 4px,
-    var(--ink) 4px 9px,
+    var(--color-ink) 4px 9px,
     transparent 9px 13px
   );
-  border: 1px solid var(--ink);
-  background-color: var(--surface);
   background-image: var(--hole), var(--hole), var(--edge), var(--edge);
   background-position:
     0 5px,
@@ -27,88 +24,33 @@
     100% 5px;
   background-repeat: no-repeat;
 }
-.frame {
-  border: 1px solid var(--ink);
-  background: var(--rule);
-}
-
-.shelf {
-  container-type: size;
-}
-.shelf::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 10px;
-  border: 1px solid var(--ink);
-  background: var(--surface);
-}
 
 .book {
-  --h: calc(100cqh - 10px);
-  --w: calc((100cqw - 8px) / 2);
+  --h: 100cqh;
+  --w: calc((100cqw - 0.5rem) / 2);
   --d: calc(var(--h) / 7.5);
-  position: relative;
   width: var(--w);
   height: var(--h);
   perspective: 1000px;
-  /* keeps the bottom edge flat on the plank as the book turns */
   perspective-origin: 50% 100%;
 }
-.object {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  transform: rotateY(25deg);
-  transition: transform 0.7s var(--ease-out-expo);
-}
-.cover,
-.bookSpine,
-.pages {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  backface-visibility: hidden;
-}
 .cover {
-  inset-inline: 0;
-  border: 1px solid var(--ink);
   background:
-    linear-gradient(var(--ink), var(--ink)) 26% 16% / 56% 5% no-repeat,
-    linear-gradient(var(--ink), var(--ink)) 26% 25% / 36% 5% no-repeat,
-    linear-gradient(var(--ink), var(--ink)) 26% 86% / 56% 1px no-repeat,
-    linear-gradient(90deg, transparent 0 3px, var(--ink) 3px 4px, transparent 4px),
-    var(--surface);
+    linear-gradient(var(--color-ink), var(--color-ink)) 25% 15% / 55% 1px no-repeat,
+    linear-gradient(var(--color-ink), var(--color-ink)) 25% 25% / 35% 1px no-repeat,
+    linear-gradient(var(--color-ink), var(--color-ink)) 25% 85% / 55% 1px no-repeat,
+    linear-gradient(90deg, transparent 0 3px, var(--color-ink) 3px 4px, transparent 4px),
+    var(--color-background);
   transform: translateZ(calc(var(--d) / 2));
 }
-.bookSpine {
-  left: 0;
+.spine {
   width: var(--d);
-  border: 1px solid var(--ink);
-  background: var(--surface);
-  transform-origin: left center;
   transform: translateZ(calc(var(--d) / -2)) rotateY(-90deg);
 }
 .pages {
-  right: 0;
   width: var(--d);
-  border-block: 1px solid var(--ink);
   background:
-    repeating-linear-gradient(90deg, transparent 0 2px, var(--ink) 2px 3px), var(--surface);
-  transform-origin: right center;
+    repeating-linear-gradient(90deg, transparent 0 2px, var(--color-ink) 2px 3px),
+    var(--color-background);
   transform: translateZ(calc(var(--d) / -2)) rotateY(90deg);
-}
-.door:hover .object,
-.door:focus-visible .object {
-  transform: rotateY(0deg);
-}
-.door:hover .book:nth-child(2) .object,
-.door:focus-visible .book:nth-child(2) .object {
-  transition-delay: 70ms;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .object {
-    transition: none;
-  }
 }

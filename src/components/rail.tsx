@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/utils/cn";
-import styles from "./rail.module.css";
 
 type RailProps = React.PropsWithChildren<{
   label: string;
@@ -11,7 +10,7 @@ type RailProps = React.PropsWithChildren<{
 }>;
 
 const arrow =
-  "text-foreground hover:enabled:text-accent focus-visible:text-accent grid size-8 cursor-pointer place-items-center rounded-full transition-colors duration-200 disabled:cursor-default disabled:opacity-30 pointer-coarse:size-11";
+  "text-foreground hover:enabled:text-accent focus-visible:text-accent grid size-8 cursor-pointer place-items-center rounded-full transition-colors duration-200 disabled:cursor-default disabled:opacity-30 pointer-coarse:size-11 focus-visible:outline-none";
 
 export function Rail({ label, className, busy = false, children }: RailProps): React.ReactNode {
   const ref = useRef<HTMLElement>(null);
@@ -51,13 +50,10 @@ export function Rail({ label, className, busy = false, children }: RailProps): R
       aria-busy={busy}
       aria-label={label}
       className={cn(
-        styles.rail,
-        "flex snap-x snap-mandatory items-end overflow-x-auto overscroll-x-contain *:flex-none focus-visible:-outline-offset-1",
+        "-mx-gutter px-gutter scroll-px-gutter flex snap-x snap-mandatory scrollbar-none items-end overflow-x-auto overscroll-x-contain *:flex-none",
         busy && "touch-pan-y overflow-x-hidden",
         className,
       )}
-      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-      tabIndex={busy ? -1 : 0}
     >
       {children}
     </section>

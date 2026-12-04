@@ -1,69 +1,48 @@
 @import "tailwindcss";
 
-:root {
-  --bg: hsl(0 0% 95%);
-  --fg: hsl(0 0% 5%);
-  --muted: hsl(0 0% 40%);
-  --rule: hsl(0 0% 85%);
-  --surface: hsl(0 0% 90%);
-  --accent: hsl(300 55% 45%);
-  --grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0 0 0 -0.05'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+@theme static {
+  --color-cosmic-latte: #fff8e7; /* Johns Hopkins, 2002: the average color of all the light in the universe */
+  --color-eigengrau: #16161d; /* Gustav Fechner, 1860: the dark gray the eye sees when there is no light at all */
+  --color-middle-gray: #767676; /* photography: the 18% gray card a light meter aims for, Zone V in Ansel Adams' Zone System */
+  --color-klein-blue: #002fa7; /* Yves Klein, 1960: International Klein Blue, ultramarine kept matte */
+  --color-tiffany-blue: #81d8d0; /* Tiffany, 1845: the Blue Book cover, now Pantone 1837 */
 
-  --ink: color-mix(in srgb, var(--fg) 30%, transparent);
-  --ink-strong: color-mix(in srgb, var(--fg) 55%, transparent);
+  --color-background: var(--color-cosmic-latte);
+  --color-foreground: var(--color-eigengrau);
 
-  color-scheme: light;
-}
+  /* middle gray, deepened until small text passes contrast on the background */
+  --color-muted: color-mix(in srgb, var(--color-middle-gray) 90%, var(--color-eigengrau));
+  --color-rule: color-mix(in srgb, var(--color-middle-gray) 30%, var(--color-background));
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: hsl(0 0% 5%);
-    --fg: hsl(0 0% 95%);
-    --muted: hsl(0 0% 60%);
-    --rule: hsl(0 0% 20%);
-    --surface: hsl(0 0% 10%);
-    --accent: hsl(300 100% 75%);
-    --grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.15 0 0 0 -0.05'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    color-scheme: dark;
-  }
-}
+  --color-accent: var(--color-klein-blue);
+  --color-highlight: var(--color-tiffany-blue);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: hsl(0 0% 5%);
-    --fg: hsl(0 0% 95%);
-    --muted: hsl(0 0% 60%);
-    --rule: hsl(0 0% 20%);
-    --surface: hsl(0 0% 10%);
-    --accent: hsl(300 100% 75%);
-    --grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.15 0 0 0 -0.05'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  /* the one ink every drawing is made of: opaque, so crossing strokes never darken */
+  --color-ink: color-mix(in srgb, var(--color-foreground) 55%, var(--color-background));
 
-    color-scheme: dark;
-  }
+  --spacing-gutter: 1rem;
+
+  --ease-slide: cubic-bezier(0.3, 0.1, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
   --font-sans: var(--font-newsreader);
   --font-serif: var(--font-newsreader);
-
-  --color-background: var(--bg);
-  --color-foreground: var(--fg);
-  --color-muted: var(--muted);
-  --color-rule: var(--rule);
-  --color-surface: var(--surface);
-  --color-accent: var(--accent);
-  --color-ink: var(--ink);
-  --color-ink-strong: var(--ink-strong);
 }
 
-@theme inline {
-  --shadow-offset: 8px 8px 0 -1px var(--bg), 8px 8px 0 0 var(--rule);
+:root {
+  color-scheme: light;
+}
+
+@media (width >= 40rem) {
+  :root {
+    --spacing-gutter: max(1.5rem, calc((100vw - 48rem) / 2 + 1.5rem));
+  }
 }
 
 @theme {
   --default-transition-duration: 250ms;
-  --ease-slide: cubic-bezier(0.3, 0.1, 0.2, 1);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --animate-page-in: page-in 400ms var(--ease-out-expo);
   --animate-spin-slow: spin 4s linear infinite;
 
@@ -81,41 +60,34 @@
 }
 
 @layer base {
-  /* full-bleed rows reach 100vw; clip so they never scroll the page sideways */
   html {
     overflow-x: clip;
-    /* keep the scrollbar's space while a dialog locks scrolling, so nothing shifts on close */
     scrollbar-gutter: stable;
-  }
-  body {
-    background-image: var(--grain);
   }
   html:has(dialog[open]) {
     overflow: hidden;
   }
   :focus-visible {
-    outline: 1px solid var(--accent);
+    outline: 1px solid var(--color-accent);
     outline-offset: 4px;
   }
   ::selection {
-    background: color-mix(in srgb, var(--accent) 25%, transparent);
+    color: var(--color-foreground);
+    background: var(--color-highlight);
   }
 }
 
 @utility focus-underline {
   &:focus-visible {
     outline: none;
-    text-decoration: underline 1px var(--accent);
+    text-decoration: underline 1px var(--color-accent);
     text-underline-offset: 4px;
   }
 }
 
-/* record grooves: grooves-4 cuts a ring every 4px */
-@utility grooves-* {
-  --groove: calc(--value(integer) * 1px);
-  background-image: repeating-radial-gradient(
-    circle,
-    transparent 0 var(--groove),
-    color-mix(in srgb, var(--fg) 20%, transparent) var(--groove) calc(var(--groove) + 1px)
-  );
+@utility paused {
+  animation-play-state: paused;
+}
+@utility running {
+  animation-play-state: running;
 }

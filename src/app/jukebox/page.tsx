@@ -11,33 +11,19 @@ import { ArtistCard } from "./components/artist-card";
 import { Sleeve } from "./components/sleeve";
 import { Turntable } from "./components/turntable";
 
-const SIDE_LENGTH = 5;
-
-function Sides({ songs }: { songs: (Song | undefined)[] }): React.ReactNode {
-  const sides = [songs.slice(0, SIDE_LENGTH), songs.slice(SIDE_LENGTH, SIDE_LENGTH * 2)];
-
+function Songs({ songs }: { songs: (Song | undefined)[] }): React.ReactNode {
   return (
-    <div className="grid gap-10 sm:grid-cols-2">
-      {sides.map((side, s) => {
-        const letter = s === 0 ? "A" : "B";
-        return (
-          <section key={letter} className="flex flex-col gap-4">
-            <h3 className="border-rule text-muted border-b pb-1.5 text-xs italic">side {letter}</h3>
-            <ol className="flex flex-col gap-4">
-              {side.map((song, i) => (
-                <li key={song?.id ?? `${letter}${String(i)}`}>
-                  <Sleeve position={`${letter}${String(i + 1)}`} song={song} />
-                </li>
-              ))}
-            </ol>
-          </section>
-        );
-      })}
-    </div>
+    <ol className="grid gap-x-10 gap-y-4 sm:grid-cols-2">
+      {songs.map((song, i) => (
+        <li key={song?.id ?? String(i)}>
+          <Sleeve position={i + 1} song={song} />
+        </li>
+      ))}
+    </ol>
   );
 }
 
-const placeholderSongs = Array.from<undefined>({ length: SIDE_LENGTH * 2 });
+const placeholderSongs = Array.from<undefined>({ length: 10 });
 
 async function TopSongs(): Promise<React.ReactNode> {
   const songs = await getTopSongs().catch((err: unknown) => {
@@ -46,7 +32,7 @@ async function TopSongs(): Promise<React.ReactNode> {
     return [];
   });
   if (songs.length === 0) return <Unavailable>the record crate is stuck.</Unavailable>;
-  return <Sides songs={songs} />;
+  return <Songs songs={songs} />;
 }
 
 function Artists({ artists }: { artists: (Profile | undefined)[] }): React.ReactNode {
@@ -83,7 +69,7 @@ export default function Jukebox(): React.ReactNode {
       <ChapterOpener page="jukebox" />
       <Turntable />
       <Section title="songs">
-        <Suspense fallback={<Sides songs={placeholderSongs} />}>
+        <Suspense fallback={<Songs songs={placeholderSongs} />}>
           <TopSongs />
         </Suspense>
       </Section>

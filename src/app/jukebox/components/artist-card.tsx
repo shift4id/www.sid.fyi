@@ -7,15 +7,13 @@ interface ArtistCardProps {
   position: number;
 }
 
-const compact = new Intl.NumberFormat("en", { notation: "compact" });
-
 export function ArtistCard({ artist, position }: ArtistCardProps): React.ReactNode {
   const body = (
     <>
       <span
         className={cn(
-          "border-foreground bg-surface ease-slide size-16 shrink-0 border bg-cover bg-center transition-transform duration-500 group-hover:-rotate-3 group-focus-visible:-rotate-3",
-          !artist && "animate-pulse",
+          "border-ink bg-background ease-slide size-16 shrink-0 border bg-cover bg-center transition-transform duration-500 group-hover:-rotate-3 group-focus-visible:-rotate-3",
+          !artist && "animate-pulse motion-reduce:animate-none",
         )}
         style={artist?.image ? { backgroundImage: `url(${artist.image})` } : undefined}
       />
@@ -24,14 +22,11 @@ export function ArtistCard({ artist, position }: ArtistCardProps): React.ReactNo
         <span className="group-hover:text-accent group-focus-visible:text-accent truncate leading-tight transition">
           {artist?.name ?? " "}
         </span>
-        <span className="text-muted truncate text-sm italic">
-          {artist ? `${compact.format(artist.followers)} followers` : " "}
-        </span>
       </span>
     </>
   );
 
-  const className = "group flex items-center gap-5";
+  const className = "group flex items-center gap-5 focus-visible:outline-none";
 
   return artist ? (
     <Link className={className} href={artist.url} target="_blank">

@@ -42,7 +42,8 @@ export async function renderMonogram({
         gap: fontSize * 0.15,
         width: "100%",
         height: "100%",
-        background: colors.background,
+
+        background: colors.highlight,
         color: colors.foreground,
         fontFamily: font ? "Newsreader" : undefined,
         fontSize,
