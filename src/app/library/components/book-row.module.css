@@ -54,7 +54,7 @@ section.row {
 }
 .page {
   padding: calc(var(--h) / 10) calc(var(--h) / 12);
-  color: var(--color-eigengrau);
+  color: var(--color-foreground);
   font-size: max(0.8rem, calc(var(--h) / 18));
   line-height: 1.35;
   background:
