@@ -55,13 +55,13 @@ export default function Home(): React.ReactNode {
               <LocalTime />.
             </p>
             <p>
-              i’m currently a member of technical staff at{" "}
+              i’m a member of technical staff at{" "}
               <Link className="link-inline" href="https://ode.com" target="_blank">
                 ode with anthropic
               </Link>
-              . i work on applied ai{" "}
-              <span className="text-muted">(building custom ai systems)</span> and evals{" "}
-              <span className="text-muted">(the tools that tell us whether they work)</span>.
+
+              , where i help companies put frontier ai into practice{" "}
+              <span className="text-muted">(applied ai &amp; evals)</span>.
             </p>
             <p>
               i draw inspiration from dieter rams’ “less, but better” and louis sullivan’s “form

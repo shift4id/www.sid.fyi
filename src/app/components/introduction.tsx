@@ -63,7 +63,7 @@ export function Introduction({
           <ul aria-live="polite" className="marker:text-muted flex list-disc flex-col gap-1 pl-5">
             {interests.map(({ field, subjects, line }) => (
               <li key={field}>
-                {field}:{" "}
+                <span className="decoration-highlight underline underline-offset-4">{field}</span>:{" "}
                 <span key={mode} className={fade}>
                   {mode === "fun" ? line : subjects.join(", ")}
                 </span>
