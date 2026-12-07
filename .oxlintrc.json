@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "nextjs", "jsx-a11y"],
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "jsx-a11y"],
   "categories": {
     "correctness": "error"
   },
@@ -9,5 +9,13 @@
   },
   "env": {
     "builtin": true
+  },
+  "rules": {
+    "unicorn/filename-case": [
+      "error",
+      {
+        "case": "kebabCase"
+      }
+    ]
   }
 }

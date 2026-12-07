@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "sortTailwindcss": {
-    "functions": ["cn"]
+    "functions": ["cx"]
   },
   "sortImports": {
     "newlinesBetween": false

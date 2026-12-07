@@ -1,0 +1,169 @@
+/*
+ * Sizes and faces of the drawn objects. These rules sit outside Tailwind's
+ * layers, so they win over utilities on the same element.
+ */
+
+/* Drawn books: shared faces. `--h`, `--w`, and `--d` come from the book's root. */
+.book-spine {
+  width: var(--d);
+  transform: translateZ(calc(var(--d) / -2)) rotateY(-90deg);
+}
+.book-pages {
+  width: var(--d);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 2px, var(--color-ink) 2px 3px),
+    var(--color-background);
+  transform: translateZ(calc(var(--d) / -2)) rotateY(90deg);
+}
+
+/* Cabinet: the film and the pair of books on the home page. */
+.cabinet-film {
+  --pitch: 13px;
+  --hole-x: 5px;
+  --hole-w: 3px;
+  --hole-y: 5px;
+  --hole-h: 3px;
+}
+.cabinet-book {
+  --h: 100cqh;
+  --w: calc((100cqw - 0.5rem) / 2);
+  --d: calc(var(--h) / 7.5);
+  width: var(--w);
+  height: var(--h);
+  perspective: 1000px;
+  perspective-origin: 50% 100%;
+}
+.cabinet-cover {
+  background:
+    linear-gradient(var(--color-ink), var(--color-ink)) 25% 15% / 55% 1px no-repeat,
+    linear-gradient(var(--color-ink), var(--color-ink)) 25% 25% / 35% 1px no-repeat,
+    linear-gradient(var(--color-ink), var(--color-ink)) 25% 85% / 55% 1px no-repeat,
+    linear-gradient(90deg, transparent 0 3px, var(--color-ink) 3px 4px, transparent 4px),
+    var(--color-background);
+  transform: translateZ(calc(var(--d) / 2));
+}
+
+/* Gallery: the film strips and the enlarged print. */
+section.film-reel {
+  --frame-h: clamp(9.5rem, 26dvh, 16rem);
+  scroll-padding-inline: calc(var(--spacing-gutter) + 0.5rem);
+}
+@media (width < 40rem) {
+  section.film-reel {
+    --frame-h: clamp(7rem, 20dvh, 10.5rem);
+  }
+}
+.film-strip {
+  --pitch: 20px;
+  --hole-x: 7px;
+  --hole-w: 6px;
+  --hole-y: 9px;
+  --hole-h: 6px;
+}
+.film-print {
+  width: min(92vw, 87.5rem, calc((100dvh - 12.5rem) * var(--ratio)));
+}
+.film-enlarged {
+  background: var(--color-background);
+  outline: 1px solid var(--color-ink);
+}
+.film-count {
+  min-width: 7ch;
+}
+
+/* Library: the shelves and the books that open. */
+section.book-rail {
+  --book-h: clamp(12.5rem, 30dvh, 17.5rem);
+  --headroom: calc(var(--book-h) / 4);
+  scroll-padding-inline: calc(var(--spacing-gutter) + 0.75rem);
+  padding-top: var(--headroom);
+  margin-top: calc(1.5rem - var(--headroom));
+}
+@media (width < 40rem) {
+  section.book-rail {
+    --book-h: clamp(10rem, 24dvh, 13rem);
+  }
+}
+.shelves {
+  gap: calc(var(--book-h) / 6);
+}
+.shelf {
+  gap: calc(var(--book-h) / 7.5);
+}
+
+.book {
+  --h: var(--book-h);
+  --w: calc(var(--h) * 2 / 3);
+  --d: calc(var(--h) / 7.5);
+  width: var(--w);
+  height: var(--h);
+  perspective: 1200px;
+  perspective-origin: 50% 100%;
+}
+.book-object {
+  transform: translateX(0) rotateY(25deg);
+}
+.book-lid {
+  transform: translateZ(calc(var(--d) / 2));
+}
+.book:is(:hover, :focus-visible, [aria-expanded="true"]) .book-object {
+  transform: translateX(0) rotateY(0deg);
+}
+.book[aria-expanded="true"] .book-lid {
+  transform: translateZ(calc(var(--d) / 2)) rotateY(-105deg);
+  transition-delay: 0.12s;
+}
+.book:is(:hover, :focus-visible):not([aria-expanded="true"]) .book-lid {
+  transform: translateZ(calc(var(--d) / 2)) rotateY(-20deg);
+}
+
+.book-endpaper {
+  background: var(--color-background);
+  transform: rotateY(180deg);
+}
+.book-page {
+  padding: calc(var(--h) / 10) calc(var(--h) / 12);
+  color: var(--color-foreground);
+  font-size: max(0.8rem, calc(var(--h) / 18));
+  line-height: 1.35;
+  background:
+    linear-gradient(
+      270deg,
+      transparent 0 2px,
+      var(--color-ink) 2px 3px,
+      transparent 3px 5px,
+      var(--color-ink) 5px 6px,
+      transparent 6px
+    ),
+    var(--color-background);
+  transform: translateZ(calc(var(--d) / 2 - 1px));
+}
+
+.book-cover {
+  padding: calc(var(--h) / 12) calc(var(--h) / 15) calc(var(--h) / 15) calc(var(--h) / 12);
+  background:
+    linear-gradient(90deg, transparent 0 5px, var(--color-ink) 5px 6px, transparent 6px),
+    var(--color-background);
+}
+.book-cover.book-art {
+  background:
+    var(--art) center / cover no-repeat,
+    var(--color-background);
+}
+.book-title {
+  font-size: calc(var(--h) / 12);
+  line-height: 1.1;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+.book-author {
+  padding-top: calc(var(--h) / 30);
+  font-size: max(0.7rem, calc(var(--h) / 20));
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+.book-label {
+  writing-mode: vertical-rl;
+  line-height: 1.5;
+  font-size: calc(var(--h) / 20);
+}
