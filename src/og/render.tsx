@@ -20,12 +20,13 @@ async function png(page: Html, width: number, height: number): Promise<Response>
   return new Response(image, { headers: { "Content-Type": "image/png" } });
 }
 
-export const renderMonogram = (size: number, fontSize: number): Promise<Response> =>
+/** The icon: the card's square, on its own. */
+export const renderIcon = (size: number): Promise<Response> =>
   png(
-    <div
-      style={`${base};align-items:center;justify-content:center;background:${colors.highlight};font-size:${String(fontSize)}px`}
-    >
-      SA
+    <div style={`${base};background:${colors.background}`}>
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 100 100">
+        <rect x="20" y="20" width="60" height="60" fill={colors.highlight} />
+      </svg>
     </div>,
     size,
     size,
@@ -40,9 +41,7 @@ export const renderCard = (title: string, tagline: string): Promise<Response> =>
         style={`display:flex;justify-content:space-between;align-items:center;font-size:34px;color:${colors.muted}`}
       >
         <div style="display:flex">sid.fyi</div>
-        <div
-          style={`display:flex;width:44px;height:44px;background:${colors.highlight};border:1px solid ${colors.ink}`}
-        />
+        <div style={`display:flex;width:44px;height:44px;background:${colors.highlight}`} />
       </div>
       <div style="display:flex;flex-direction:column;gap:28px">
         <div style="display:flex;font-size:132px;letter-spacing:-0.02em">{title}</div>

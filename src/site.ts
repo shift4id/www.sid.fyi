@@ -10,8 +10,8 @@ export const colors = {
   foreground: "#16161d",
   muted: "#6c6c6d",
   highlight: "#81d8d0",
-  /** Foreground at 55% over the background, as `--color-ink` mixes it. */
-  ink: "#7f7c78",
+  accent: "#c0362c",
+  gray: "#767676",
 } as const;
 
 export const pages = {
