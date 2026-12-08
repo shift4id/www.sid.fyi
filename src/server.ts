@@ -13,7 +13,6 @@ export const routes: Routes = {
   "/api/now-playing": nowPlaying,
 };
 
-/** A route that throws becomes the error page, never a crash. */
 export async function handle(request: Request): Promise<Response> {
   const route = routes[new URL(request.url).pathname];
   if (!route) return html(notFound(), { status: 404, cacheControl: NO_STORE });

@@ -4,7 +4,6 @@ const format = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/Los_Angeles",
 });
 
-/** Fills its `<time>` with the current bay-area time and keeps it on the minute. */
 class LocalTime extends HTMLElement {
   #timer = 0;
 

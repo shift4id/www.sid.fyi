@@ -12,7 +12,6 @@ export const development = typeof __ASSETS__ === "undefined";
 
 const FONTS = "/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz";
 
-/** In development Vite serves the source files directly. */
 export const assets: Assets = development
   ? {
       styles: "/src/styles/global.css",

@@ -20,7 +20,6 @@ async function png(page: Html, width: number, height: number): Promise<Response>
   return new Response(image, { headers: { "Content-Type": "image/png" } });
 }
 
-/** The icon: the "SA" monogram on tiffany blue. */
 export const renderMonogram = (size: number, fontSize: number): Promise<Response> =>
   png(
     <div
@@ -32,7 +31,6 @@ export const renderMonogram = (size: number, fontSize: number): Promise<Response
     size,
   );
 
-/** A share image: the page's title and tagline, set the way the site is. */
 export const renderCard = (title: string, tagline: string): Promise<Response> =>
   png(
     <div

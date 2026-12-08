@@ -1,7 +1,6 @@
 import { cx } from "@/jsx/cx";
 import type { Child } from "@/jsx/jsx-runtime";
 
-/** One face of a drawn 3D book. Sizes come from `objects.css`. */
 export const face = "absolute top-0 h-full backface-hidden";
 
 export const Spine = ({ class: className, children }: { class?: string; children?: Child }) => (

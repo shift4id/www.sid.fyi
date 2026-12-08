@@ -9,7 +9,7 @@ const site = (): Plugin => ({
   name: "site",
   configureServer(server) {
     const answer = async (path: string): Promise<Response | undefined> => {
-      // A trailing slash redirects to the path without it, as the build tells Vercel to.
+      // Trailing slashes come off, as on Vercel.
       if (path.length > 1 && path.endsWith("/"))
         return new Response(null, { status: 308, headers: { Location: path.slice(0, -1) } });
 

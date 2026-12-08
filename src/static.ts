@@ -6,7 +6,6 @@ import { home } from "@/routes/home";
 import { images } from "@/routes/images";
 import { palette } from "@/routes/palette";
 
-/** Everything written to disk at build time. */
 export const routes: Routes = {
   "/": () => html(home()),
   "/palette": () => html(palette()),

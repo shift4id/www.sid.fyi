@@ -1,4 +1,4 @@
-/** Fetches a page of this site when its link is hovered, focused, or touched, so the click is instant. */
+/** Fetches a page when its link is hovered, focused, or touched, so the click is instant. */
 const seen = new Set([location.pathname]);
 
 function prefetch({ target }: Event): void {

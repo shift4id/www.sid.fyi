@@ -1,6 +1,5 @@
 import { scrollBehavior } from "./motion";
 
-/** A horizontal scroller with back and forward arrows that page through it. */
 class ScrollRail extends HTMLElement {
   #abort = new AbortController();
   #observer?: ResizeObserver;
