@@ -1,5 +1,5 @@
+import { Layout } from "@/components/layout";
 import { ChapterOpener } from "@/components/opener";
-import { Layout } from "@/layout";
 import { pages } from "@/site";
 
 interface Color {

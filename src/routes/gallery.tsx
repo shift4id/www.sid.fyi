@@ -1,7 +1,7 @@
-import { FilmStrip } from "@/components/gallery/film-strip";
+import { FilmStrip } from "@/components/film-strip";
+import { Layout } from "@/components/layout";
 import { ChapterOpener } from "@/components/opener";
 import { photos } from "@/data/photos";
-import { Layout } from "@/layout";
 import { cdnUrl, pages } from "@/site";
 
 export const gallery = () => (

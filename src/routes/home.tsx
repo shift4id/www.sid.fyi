@@ -1,7 +1,7 @@
 import { Cabinet } from "@/components/cabinet";
-import { type Interest, Introduction } from "@/components/home/introduction";
-import { LocalTime } from "@/components/home/local-time";
-import { Layout } from "@/layout";
+import { type Interest, Introduction } from "@/components/introduction";
+import { Layout } from "@/components/layout";
+import { LocalTime } from "@/components/local-time";
 import { fullName, siteDescription } from "@/site";
 
 const interests: Interest[] = [

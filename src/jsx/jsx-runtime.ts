@@ -9,7 +9,7 @@ export class Html {
 export type Child = Html | string | number | boolean | null | undefined | Child[];
 
 const ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
-const escape = (text: string): string => text.replace(/[&<>"]/g, (char) => ESCAPES[char]);
+const escape = (text: string): string => text.replaceAll(/[&<>"]/g, (char) => ESCAPES[char]);
 
 const VOID = new Set(["br", "hr", "img", "input", "link", "meta"]);
 

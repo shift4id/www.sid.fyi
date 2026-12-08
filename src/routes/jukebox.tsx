@@ -1,11 +1,10 @@
-import { ArtistCard, Sleeve } from "@/components/jukebox/entry";
-import { Turntable } from "@/components/jukebox/turntable";
+import { ArtistCard, Sleeve } from "@/components/jukebox-entry";
+import { Layout } from "@/components/layout";
 import { ChapterOpener } from "@/components/opener";
 import { Section, Unavailable } from "@/components/section";
-import { edgeCache, NO_STORE } from "@/data/cache";
+import { Turntable } from "@/components/turntable";
 import { getTopArtists, getTopSongs } from "@/data/spotify";
-import { Layout } from "@/layout";
-import { html } from "@/respond";
+import { edgeCache, html, NO_STORE } from "@/respond";
 import { pages } from "@/site";
 
 const chart = "grid gap-x-10 gap-y-4 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-5";

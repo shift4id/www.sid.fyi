@@ -1,6 +1,6 @@
 import { Cabinet } from "@/components/cabinet";
+import { Layout } from "@/components/layout";
 import { Opener } from "@/components/opener";
-import { Layout } from "@/layout";
 
 export const notFound = () => (
   <Layout title="404" description="you seem lost.">

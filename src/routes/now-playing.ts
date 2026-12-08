@@ -1,5 +1,5 @@
-import { edgeCache, NO_STORE } from "@/data/cache";
 import { getNowPlaying } from "@/data/spotify";
+import { edgeCache, NO_STORE } from "@/respond";
 
 export async function nowPlaying(): Promise<Response> {
   try {

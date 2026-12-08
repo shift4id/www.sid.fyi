@@ -1,15 +1,16 @@
 import { readFile } from "node:fs/promises";
 import { Renderer } from "@takumi-rs/core";
 import type { Html } from "@/jsx/jsx-runtime";
-import { colors } from "@/site";
+import type { Routes } from "@/respond";
+import { colors, fullName, pages, siteDescription } from "@/site";
 
 /** Only run at build time, from the project root: the web font, read once. */
 const renderer = readFile(
   "node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2",
 ).then(async (data) => {
-  const renderer = new Renderer();
-  await renderer.registerFont({ name: "Newsreader", data });
-  return renderer;
+  const takumi = new Renderer();
+  await takumi.registerFont({ name: "Newsreader", data });
+  return takumi;
 });
 
 /** Every image is set in the font's 72pt display cut. */
@@ -21,7 +22,7 @@ async function png(page: Html, width: number, height: number): Promise<Response>
 }
 
 /** The icon: the card's square, on its own. */
-export const renderIcon = (size: number): Promise<Response> =>
+const renderIcon = (size: number): Promise<Response> =>
   png(
     <div style={`${base};background:${colors.background}`}>
       <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 100 100">
@@ -32,7 +33,7 @@ export const renderIcon = (size: number): Promise<Response> =>
     size,
   );
 
-export const renderCard = (title: string, tagline: string): Promise<Response> =>
+const renderCard = (title: string, tagline: string): Promise<Response> =>
   png(
     <div
       style={`${base};flex-direction:column;justify-content:space-between;padding:72px 80px;background:${colors.background}`}
@@ -51,3 +52,15 @@ export const renderCard = (title: string, tagline: string): Promise<Response> =>
     1200,
     630,
   );
+
+export const images: Routes = {
+  "/icon.png": () => renderIcon(512),
+  "/apple-icon.png": () => renderIcon(180),
+  "/og/home.png": () => renderCard(fullName, siteDescription),
+  ...Object.fromEntries(
+    Object.entries(pages).map(([page, { title, description }]) => [
+      `/og/${page}.png`,
+      () => renderCard(title, description),
+    ]),
+  ),
+};
