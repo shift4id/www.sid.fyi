@@ -8,7 +8,6 @@ import path from "node:path";
 import { build } from "vite";
 import type { Assets } from "./src/assets.ts";
 import { secrets } from "./src/env.ts";
-import { redirects } from "./vite.config.ts";
 
 const OUT = ".vercel/output";
 const STATIC = `${OUT}/static`;
@@ -65,14 +64,9 @@ for (const [route, render] of Object.entries(await load("static.mjs"))) {
 }
 await rm(`${FUNCTION}/static.mjs`);
 
-// 4. How Vercel routes a request: redirects, then files, then the function.
+// 4. How Vercel routes a request: trailing slashes off, then files, then the function.
 const routes = [
   { src: "^/(.*)/$", headers: { Location: "/$1" }, status: 308 },
-  ...Object.entries(redirects).map(([from, to]) => ({
-    src: `^${from}$`,
-    headers: { Location: to },
-    status: 308,
-  })),
   {
     src: "^/assets/(.*)$",
     headers: { "cache-control": "public, max-age=31536000, immutable" },

@@ -2,12 +2,6 @@ import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import { type Connect, defineConfig, loadEnv, type Plugin } from "vite";
 
-/** Paths that answer with a permanent redirect. The build writes these for Vercel too. */
-export const redirects: Record<string, string> = {
-  "/chat": "/#contact",
-  "/colors": "/palette",
-};
-
 type Routes = Record<string, () => Response | Promise<Response>>;
 
 /** Serves the site's own routes in development, the way the build and Vercel do. */
@@ -15,9 +9,9 @@ const site = (): Plugin => ({
   name: "site",
   configureServer(server) {
     const answer = async (path: string): Promise<Response | undefined> => {
-      const target =
-        redirects[path] ?? (path.length > 1 && path.endsWith("/") && path.slice(0, -1));
-      if (target) return new Response(null, { status: 308, headers: { Location: target } });
+      // A trailing slash redirects to the path without it, as the build tells Vercel to.
+      if (path.length > 1 && path.endsWith("/"))
+        return new Response(null, { status: 308, headers: { Location: path.slice(0, -1) } });
 
       // Loaded per request, so an edit shows on reload.
       const modules = await Promise.all(
