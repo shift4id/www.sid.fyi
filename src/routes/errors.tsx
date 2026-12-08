@@ -3,7 +3,7 @@ import { Opener } from "@/components/opener";
 import { Layout } from "@/layout";
 
 export const notFound = () => (
-  <Layout title="404" description="You seem lost.">
+  <Layout title="404" description="you seem lost.">
     <Opener title="you seem lost." />
     <section aria-labelledby="elsewhere" class="flex flex-col gap-4">
       <p class="text-muted" id="elsewhere">
@@ -15,7 +15,7 @@ export const notFound = () => (
 );
 
 export const serverError = () => (
-  <Layout title="Error" description="Something broke.">
+  <Layout title="error" description="something broke.">
     <Opener tagline="trying again usually fixes it." title="something broke." />
     <div class="flex flex-col gap-4">
       {/* oxlint-disable-next-line jsx-a11y/anchor-is-valid -- an empty href reloads the page, with no script. */}

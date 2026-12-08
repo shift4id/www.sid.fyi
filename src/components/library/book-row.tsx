@@ -67,7 +67,7 @@ export const BookRow = ({ books }: { books: Book[] }) => {
 
   return (
     <book-row class="contents">
-      <Rail class="book-rail pb-4" label="Books">
+      <Rail class="book-rail pb-4" label="books">
         <div class="shelves flex flex-col">
           {shelves.map((shelf) => (
             <div class="shelf after:border-ink after:bg-background relative flex w-max px-3 pb-5 after:absolute after:inset-x-0 after:bottom-0 after:h-5 after:-translate-y-px after:border">

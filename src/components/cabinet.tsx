@@ -51,7 +51,7 @@ export const Cabinet = ({
 }: {
   class?: string;
 }) => (
-  <ul aria-label="Chapters" class={className}>
+  <ul aria-label="chapters" class={className}>
     {chapters.map((page) => (
       <li>
         <a

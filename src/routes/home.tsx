@@ -63,7 +63,7 @@ const outro = (
 
 export const home = () => (
   <Layout title={fullName} description={siteDescription} path="/">
-    <h1 class="text-display text-balance">{fullName.toLowerCase()}</h1>
+    <h1 class="text-display text-balance">{fullName}</h1>
     <Introduction interests={interests} intro={intro} outro={outro} aside={<Cabinet />} />
   </Layout>
 );

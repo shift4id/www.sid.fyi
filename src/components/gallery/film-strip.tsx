@@ -15,7 +15,7 @@ export const FilmStrip = ({ photos, baseUrl }: { photos: Photo[]; baseUrl: strin
 
   return (
     <film-strip class="contents" data-count={count}>
-      <Rail class="film-reel" label="Photos">
+      <Rail class="film-reel" label="photos">
         <div class="flex flex-col gap-4">
           {strips.map((strip) => (
             <div class="film-strip sprockets border-ink bg-background flex w-max items-start gap-2 border px-2 pt-7 pb-6">
@@ -26,7 +26,7 @@ export const FilmStrip = ({ photos, baseUrl }: { photos: Photo[]; baseUrl: strin
               {strip.map(({ photo, n }, i) => (
                 <figure class="flex-none snap-start">
                   <button
-                    aria-label={`Enlarge photo ${String(n)} of ${String(count)}`}
+                    aria-label={`enlarge photo ${String(n)} of ${String(count)}`}
                     class="border-ink bg-background relative block h-(--frame-h) cursor-zoom-in overflow-hidden border"
                     data-frame={n - 1}
                     data-ratio={photo.w / photo.h}
@@ -49,7 +49,7 @@ export const FilmStrip = ({ photos, baseUrl }: { photos: Photo[]; baseUrl: strin
       </Rail>
 
       <dialog
-        aria-label={`Photo 1 of ${String(count)}`}
+        aria-label={`photo 1 of ${String(count)}`}
         class="ease-out-expo backdrop:ease-out-expo backdrop:bg-background/95 m-0 hidden h-dvh max-h-none w-screen max-w-none touch-pan-y flex-col items-center gap-5 border-0 bg-transparent px-4 py-6 opacity-0 transition-all transition-discrete duration-250 backdrop:opacity-0 backdrop:transition-all backdrop:transition-discrete backdrop:duration-250 open:flex open:opacity-100 open:backdrop:opacity-100 motion-reduce:transition-none motion-reduce:backdrop:transition-none starting:open:opacity-0 starting:open:backdrop:opacity-0"
       >
         <figure class="film-print my-auto min-h-0">

@@ -5,11 +5,11 @@ import { fullName, pages, siteDescription } from "@/site";
 export const images: Routes = {
   "/icon.png": () => renderMonogram(512, 240),
   "/apple-icon.png": () => renderMonogram(180, 84),
-  "/og/home.png": () => renderCard(fullName.toLowerCase(), siteDescription.toLowerCase()),
+  "/og/home.png": () => renderCard(fullName, siteDescription),
   ...Object.fromEntries(
-    Object.entries(pages).map(([page, { title, tagline }]) => [
+    Object.entries(pages).map(([page, { title, description }]) => [
       `/og/${page}.png`,
-      () => renderCard(title.toLowerCase(), tagline),
+      () => renderCard(title, description),
     ]),
   ),
 };

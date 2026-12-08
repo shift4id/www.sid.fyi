@@ -33,7 +33,7 @@ export function Layout({ title, description, path, children }: Props): Html {
         {path === undefined && <meta name="robots" content="noindex" />}
         <title>{pageTitle}</title>
         <meta name="description" content={description} />
-        <meta name="application-name" content="Sid A" />
+        <meta name="application-name" content={fullName} />
         <link rel="author" href={siteUrl} />
         <meta name="author" content={fullName} />
         <link rel="manifest" href="/manifest.webmanifest" />

@@ -12,5 +12,5 @@ export const Opener = ({ title, tagline }: { title: string; tagline?: string }) 
 );
 
 export const ChapterOpener = ({ page }: { page: Chapter }) => (
-  <Opener tagline={pages[page].tagline} title={pages[page].title.toLowerCase()} />
+  <Opener tagline={pages[page].description} title={pages[page].title} />
 );

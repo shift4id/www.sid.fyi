@@ -71,7 +71,7 @@ class NowPlaying extends HTMLElement {
       link.hidden = !playing;
       if (song) {
         link.href = song.url;
-        link.setAttribute("aria-label", `${song.name} by ${song.artist} on Spotify`);
+        link.setAttribute("aria-label", `${song.name} by ${song.artist} on spotify`);
       }
     }
 

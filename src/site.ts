@@ -1,8 +1,8 @@
 export const siteUrl = "https://sid.fyi";
 export const cdnUrl = "https://cdn.sid.fyi";
 
-export const fullName = "Siddharth Adusumelli";
-export const siteDescription = "A bit about Sid.";
+export const fullName = "siddharth adusumelli";
+export const siteDescription = "a bit about sid.";
 export const twitterHandle = "@shift4id";
 
 export const colors = {
@@ -16,24 +16,20 @@ export const colors = {
 
 export const pages = {
   jukebox: {
-    title: "Jukebox",
-    description: "What I've had on repeat lately.",
-    tagline: "what i’ve had on repeat lately.",
+    title: "jukebox",
+    description: "what i’ve had on repeat lately.",
   },
   gallery: {
-    title: "Gallery",
-    description: "Photos I'm proudest of.",
-    tagline: "photos i’m proudest of.",
+    title: "gallery",
+    description: "photos i’m proudest of.",
   },
   library: {
-    title: "Library",
-    description: "Books I keep coming back to.",
-    tagline: "books i keep coming back to.",
+    title: "library",
+    description: "books i keep coming back to.",
   },
   palette: {
-    title: "Palette",
-    description: "Colors I think are cool.",
-    tagline: "colors i think are cool.",
+    title: "palette",
+    description: "colors i think are cool.",
   },
 } as const;
 

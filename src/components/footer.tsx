@@ -6,7 +6,7 @@ export const Footer = () => (
     id="contact"
   >
     <ul
-      aria-label="Contact"
+      aria-label="contact"
       class="text-small flex flex-wrap gap-x-4 gap-y-1 pointer-coarse:gap-x-5"
     >
       {socials.map(({ name, label, link }) => (
@@ -23,6 +23,6 @@ export const Footer = () => (
         </li>
       ))}
     </ul>
-    <p class="text-meta">&copy; Siddharth Adusumelli</p>
+    <p class="text-meta">&copy; siddharth adusumelli</p>
   </footer>
 );

@@ -16,7 +16,7 @@ export const Rail = ({
   <scroll-rail class="flex flex-col gap-3">
     <div class="relative z-10 -my-1.5 flex justify-end gap-1" data-arrows>
       <button
-        aria-label={`Scroll ${label.toLowerCase()} back`}
+        aria-label={`scroll ${label} back`}
         class={arrow}
         data-page="-1"
         disabled
@@ -24,12 +24,7 @@ export const Rail = ({
       >
         &larr;
       </button>
-      <button
-        aria-label={`Scroll ${label.toLowerCase()} forward`}
-        class={arrow}
-        data-page="1"
-        type="button"
-      >
+      <button aria-label={`scroll ${label} forward`} class={arrow} data-page="1" type="button">
         &rarr;
       </button>
     </div>

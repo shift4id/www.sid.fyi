@@ -48,7 +48,7 @@ class FilmStrip extends HTMLElement {
       fadeIn(img);
 
       const n = String(this.#open + 1);
-      dialog.setAttribute("aria-label", `Photo ${n} of ${String(count)}`);
+      dialog.setAttribute("aria-label", `photo ${n} of ${String(count)}`);
       dialog.querySelector("[data-count]")!.textContent = `${n} / ${String(count)}`;
       dialog.querySelector("[data-count-label]")!.textContent = `photo ${n} of ${String(count)}`;
     };
