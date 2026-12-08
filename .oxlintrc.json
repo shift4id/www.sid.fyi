@@ -1,8 +1,10 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["eslint", "typescript", "unicorn", "oxc", "jsx-a11y"],
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "jsx-a11y", "import"],
   "categories": {
-    "correctness": "error"
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
   },
   "options": {
     "typeAware": true
@@ -11,11 +13,22 @@
     "builtin": true
   },
   "rules": {
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "import/no-cycle": "error",
+    "import/no-duplicates": "error",
+    "typescript/no-deprecated": "error",
     "unicorn/filename-case": [
       "error",
       {
         "case": "kebabCase"
       }
-    ]
+    ],
+    "unicorn/prefer-string-replace-all": "error",
+
+    "import/no-unassigned-import": "off",
+    "no-await-in-loop": "off",
+    "no-underscore-dangle": "off",
+    "typescript/no-unnecessary-type-parameters": "off",
+    "typescript/no-unsafe-type-assertion": "off"
   }
 }

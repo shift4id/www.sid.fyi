@@ -19,7 +19,7 @@ await rm(OUT, { recursive: true, force: true });
 
 // 1. The stylesheet, the script, and the fonts, with hashed names.
 await build({
-  build: { outDir: STATIC, manifest: true, rollupOptions: { input: [STYLES, SCRIPTS] } },
+  build: { outDir: STATIC, manifest: true, rolldownOptions: { input: [STYLES, SCRIPTS] } },
 });
 secrets(); // Vite has loaded `.env` by now, so a missing secret stops the build here.
 
@@ -43,7 +43,7 @@ await build({
     ssr: true,
     outDir: FUNCTION,
     copyPublicDir: false,
-    rollupOptions: {
+    rolldownOptions: {
       input: { index: "src/server.ts", static: "src/static.ts" },
       output: { entryFileNames: "[name].mjs", chunkFileNames: "[name].mjs" },
     },
