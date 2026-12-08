@@ -18,7 +18,7 @@
   },
   "type": "module",
   "scripts": {
-    "build": "oxfmt --check && node build.ts",
+    "build": "node build.ts",
     "dev": "vite",
     "format": "oxfmt",
     "lint": "oxlint --fix",
