@@ -39,7 +39,6 @@ export function jsx<Props extends object>(
 export const jsxs = jsx;
 export const Fragment = ({ children }: { children?: Child }): Html => new Html(render(children));
 
-// oxlint-disable-next-line typescript/no-namespace -- TypeScript finds JSX types through this namespace.
 export namespace JSX {
   export type Element = Html;
   export type IntrinsicElements = Record<string, Record<string, unknown>>;

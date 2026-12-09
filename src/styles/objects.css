@@ -1,9 +1,3 @@
-/*
- * Sizes and faces of the drawn objects. These rules sit outside Tailwind's
- * layers, so they win over utilities on the same element.
- */
-
-/* Drawn books: shared faces. `--h`, `--w`, and `--d` come from the book's root. */
 .book-spine {
   width: var(--d);
   transform: translateZ(calc(var(--d) / -2)) rotateY(-90deg);
@@ -16,7 +10,6 @@
   transform: translateZ(calc(var(--d) / -2)) rotateY(90deg);
 }
 
-/* Cabinet: the film and the pair of books on the home page. */
 .cabinet-film {
   --pitch: 13px;
   --hole-x: 5px;
@@ -43,7 +36,6 @@
   transform: translateZ(calc(var(--d) / 2));
 }
 
-/* Gallery: the film strips and the enlarged print. */
 section.film-reel {
   --frame-h: clamp(9.5rem, 26dvh, 16rem);
   scroll-padding-inline: calc(var(--spacing-gutter) + 0.5rem);
@@ -71,7 +63,6 @@ section.film-reel {
   min-width: 7ch;
 }
 
-/* Library: the shelves and the books that open. */
 section.book-rail {
   --book-h: clamp(12.5rem, 30dvh, 17.5rem);
   --headroom: calc(var(--book-h) / 4);
@@ -166,4 +157,42 @@ section.book-rail {
   writing-mode: vertical-rl;
   line-height: 1.5;
   font-size: calc(var(--h) / 20);
+}
+
+.swatch-fan {
+  --card-w: 4.5rem;
+  --card-h: calc(var(--card-w) * 1.45);
+  --spread: 9deg;
+  width: calc(var(--card-w) * 4.6);
+  height: calc(var(--card-h) + var(--card-w) * 0.45);
+}
+@media (width >= 40rem) {
+  .swatch-fan {
+    --card-w: 6.5rem;
+  }
+}
+.swatch-fan:hover {
+  --spread: 12deg;
+}
+.swatch-card {
+  left: calc(50% - var(--card-w) / 2);
+  top: calc(var(--card-w) * 0.12);
+  width: var(--card-w);
+  height: var(--card-h);
+  padding: calc(var(--card-w) * 0.1) calc(var(--card-w) * 0.12);
+  font-size: calc(var(--card-w) * 0.36);
+  line-height: 1;
+  transform-origin: 50% 330%;
+  rotate: calc(var(--i) * var(--spread));
+  transition: rotate 700ms var(--ease-slide);
+}
+@starting-style {
+  .swatch-card {
+    rotate: 0deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swatch-card {
+    transition: none;
+  }
 }

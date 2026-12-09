@@ -5,10 +5,6 @@ const PARAM = "v";
 const readMode = (): Mode =>
   new URLSearchParams(window.location.search).get(PARAM) === "boring" ? "boring" : "fun";
 
-/**
- * Swaps each interest between its fun and boring wording. Both are in the
- * HTML; the mode lives in the URL (`?v=boring`) so it can be linked to.
- */
 class IntroToggle extends HTMLElement {
   #mode: Mode = "fun";
   #abort = new AbortController();

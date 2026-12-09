@@ -18,14 +18,9 @@ const line = (className: string, text: string): HTMLSpanElement => {
   return span;
 };
 
-/**
- * The jukebox turntable. Asks what is playing every 30 seconds while the
- * tab is visible, then spins the record and drops the arm, or rests them.
- */
 class NowPlaying extends HTMLElement {
   #abort = new AbortController();
   #interval = 0;
-  /** Id of the song on screen; `undefined` until the first answer arrives. */
   #shown: string | null | undefined;
 
   connectedCallback(): void {
@@ -45,8 +40,6 @@ class NowPlaying extends HTMLElement {
   }
 
   #render(song: Song | null): void {
-    // Leave the page alone when nothing changed, so the live caption is
-    // only announced for a real change.
     const id = song?.id ?? null;
     if (!this.isConnected || id === this.#shown) return;
     this.#shown = id;
@@ -78,9 +71,12 @@ class NowPlaying extends HTMLElement {
     this.querySelector("figcaption")?.replaceChildren(
       ...(song
         ? [
-            line("text-muted text-small mb-1 italic", "now playing"),
-            line("text-lead text-balance", song.name),
-            line("text-muted text-body italic", song.artist),
+            line("text-muted text-small mb-2 italic", "now playing"),
+            line(
+              "text-lead group-has-[a:hover]:text-accent group-has-[a:focus-visible]:text-accent text-balance transition-colors",
+              song.name,
+            ),
+            line("text-muted text-small italic", song.artist),
           ]
         : [line("text-muted text-body italic", "nothing on the platter right now")]),
     );

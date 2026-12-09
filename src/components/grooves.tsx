@@ -3,7 +3,6 @@ import { cx } from "@/jsx/cx";
 interface Props {
   count?: number;
   class?: string;
-  /** Any other attribute, such as a `data-*` hook, lands on the `<svg>`. */
   [attribute: `data-${string}`]: unknown;
 }
 

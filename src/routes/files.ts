@@ -33,7 +33,7 @@ const entries: Entry[] = [
   ["/gallery", "monthly", 0.8],
   ["/jukebox", "hourly", 0.8],
   ["/library", "weekly", 0.8],
-  ["/palette", "yearly", 0.5],
+  ["/specimens", "yearly", 0.5],
 ];
 
 export const sitemap = (): Response =>

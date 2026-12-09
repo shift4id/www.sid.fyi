@@ -6,7 +6,6 @@ import { colors, fullName, siteDescription, siteUrl, twitterHandle } from "@/sit
 interface Props {
   title: string;
   description: string;
-  /** Canonical path. Omit for pages that should not be indexed or shared as themselves. */
   path?: `/${string}`;
   children?: Child;
 }

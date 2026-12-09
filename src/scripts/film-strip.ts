@@ -7,17 +7,11 @@ const markLoaded = (img: HTMLImageElement): void => {
   img.dataset.loaded = "true";
 };
 
-/** Fades an image in once it has loaded, including when it already had. */
 const fadeIn = (img: HTMLImageElement): void => {
   if (img.complete && img.naturalWidth > 0) markLoaded(img);
   else img.addEventListener("load", () => markLoaded(img), { once: true });
 };
 
-/**
- * The gallery: thumbnails that open one shared dialog showing a photo
- * enlarged. Arrow keys, the prev/next buttons, and a horizontal swipe turn
- * to the neighbouring photo, wrapping at either end.
- */
 class FilmStrip extends HTMLElement {
   #abort = new AbortController();
   #open = 0;

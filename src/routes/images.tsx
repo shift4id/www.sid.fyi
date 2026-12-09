@@ -4,7 +4,6 @@ import type { Html } from "@/jsx/jsx-runtime";
 import type { Routes } from "@/respond";
 import { colors, fullName, pages, siteDescription } from "@/site";
 
-/** Only run at build time, from the project root: the web font, read once. */
 const renderer = readFile(
   "node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2",
 ).then(async (data) => {
@@ -13,7 +12,6 @@ const renderer = readFile(
   return takumi;
 });
 
-/** Every image is set in the font's 72pt display cut. */
 const base = `display:flex;width:100%;height:100%;font-family:Newsreader;font-variation-settings:'opsz' 72;color:${colors.foreground};line-height:1`;
 
 async function png(page: Html, width: number, height: number): Promise<Response> {
@@ -21,7 +19,6 @@ async function png(page: Html, width: number, height: number): Promise<Response>
   return new Response(image, { headers: { "Content-Type": "image/png" } });
 }
 
-/** The icon: the card's square, on its own. */
 const renderIcon = (size: number): Promise<Response> =>
   png(
     <div style={`${base};background:${colors.background}`}>

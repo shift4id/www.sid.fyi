@@ -9,11 +9,9 @@ const site = (): Plugin => ({
   name: "site",
   configureServer(server) {
     const answer = async (path: string): Promise<Response | undefined> => {
-      // Trailing slashes come off, as on Vercel.
       if (path.length > 1 && path.endsWith("/"))
         return new Response(null, { status: 308, headers: { Location: path.slice(0, -1) } });
 
-      // Loaded per request, so an edit shows on reload.
       const modules = await Promise.all(
         ["/src/static.ts", "/src/server.ts"].map((id) => server.ssrLoadModule(id)),
       );
@@ -35,13 +33,11 @@ const site = (): Plugin => ({
       };
 
     server.middlewares.use(serve());
-    // The 404 page goes last, after Vite has had its chance to serve a source or public file.
     return () => server.middlewares.use(serve("/404.html"));
   },
 });
 
 export default defineConfig(({ mode }) => {
-  // Secrets come from `.env` locally and from the project settings on Vercel.
   Object.assign(process.env, { ...loadEnv(mode, process.cwd(), ""), ...process.env });
 
   return {

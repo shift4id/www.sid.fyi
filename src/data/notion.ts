@@ -4,7 +4,6 @@ const { BOOK_DATA_SOURCE_ID, NOTION_API_KEY } = secrets();
 
 const NOTION_VERSION = "2025-09-03";
 
-/** Give up on Notion after this long, so a hang degrades like an error. */
 const TIMEOUT_MS = 5000;
 
 export interface Book {
@@ -36,7 +35,6 @@ const text = (parts: RichText[] = []): string =>
     .join("")
     .trim();
 
-/** A book needs a title and an author to be shelved; anything else is optional. */
 function toBook(row: Row): Book | undefined {
   const title = text(row.properties?.Title?.title);
   const author = text(row.properties?.Author?.rich_text);
@@ -53,7 +51,6 @@ function toBook(row: Row): Book | undefined {
   };
 }
 
-/** Every book marked as read, by author, or `null` when Notion could not be reached. */
 export async function getBooks(): Promise<Book[] | null> {
   try {
     const rows: Row[] = [];

@@ -42,9 +42,9 @@ const intro = (
     </p>
     <p>
       i draw inspiration from dieter rams’ “less, but better” and louis sullivan’s “form follows
-      function.” still working on both. i’m also a little too into fonts and{" "}
-      <a class="link-inline" href="/palette" rel="noopener noreferrer">
-        colors
+      function.” still working on both. i’m also a little too into{" "}
+      <a class="link-inline" href="/specimens" rel="noopener noreferrer">
+        fonts and colors
       </a>
       .
     </p>

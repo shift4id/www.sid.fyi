@@ -1,9 +1,5 @@
 import { scrollBehavior } from "./motion";
 
-/**
- * The library shelves. A book opens to its summary when pressed; only one
- * is open at a time, and Escape or a press anywhere else closes it.
- */
 class BookRow extends HTMLElement {
   #abort = new AbortController();
   #open: HTMLButtonElement | null = null;

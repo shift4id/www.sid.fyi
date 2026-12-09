@@ -27,9 +27,9 @@ export const pages = {
     title: "library",
     description: "books i keep coming back to.",
   },
-  palette: {
-    title: "palette",
-    description: "colors i think are cool.",
+  specimens: {
+    title: "specimens",
+    description: "fonts and colors i think are cool.",
   },
 } as const;
 

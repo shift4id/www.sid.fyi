@@ -2,7 +2,6 @@ import { Rail } from "@/components/rail";
 import type { Photo } from "@/data/photos";
 import { cx } from "@/jsx/cx";
 
-/** Frames that load right away; the rest wait until they are scrolled near. */
 const FIRST_SCREEN = 6;
 
 const control = "link-quiet cursor-pointer px-1 py-2.5 pointer-coarse:py-3.5";

@@ -20,6 +20,5 @@ export async function library(): Promise<Response> {
     </Layout>
   );
 
-  // An empty shelf is never cached, so the next visitor retries.
   return html(page, { cacheControl: books?.length ? edgeCache(3600, 86_400) : NO_STORE });
 }

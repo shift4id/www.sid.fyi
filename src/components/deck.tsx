@@ -2,7 +2,6 @@ import { cx } from "@/jsx/cx";
 import { Grooves } from "./grooves";
 
 interface Props {
-  /** `hover` plays while the surrounding `.group` is hovered or focused. */
   state: "idle" | "playing" | "hover";
   loading?: boolean;
   class?: string;
@@ -24,7 +23,6 @@ const KNOB = {
   hover: "group-hover:rotate-90 group-focus-visible:rotate-90",
 };
 
-/** The `data-deck-*` hooks let `now-playing` drive it. */
 export const Deck = ({ state, loading = false, class: className }: Props) => {
   const spinning = cx("motion-safe:animate-spin-slow motion-safe:paused", SPIN[state]);
 

@@ -45,7 +45,6 @@ export async function jukebox(): Promise<Response> {
     </Layout>
   );
 
-  // A page missing a section is never cached, so the next visitor retries.
   return html(page, {
     cacheControl: songs?.length && artists?.length ? edgeCache(3600, 86_400) : NO_STORE,
   });
