@@ -53,15 +53,15 @@ const swatches: Color[] = [
     hex: "#767676",
     role: "secondary text",
     description:
-      "a neutral gray that reflects only 18% of the light hitting it yet looks halfway between black and white, which the cie made the official midpoint of lightness in 1976.",
+      "a neutral gray that reflects only 18% of the light hitting it, though in 1976 the cie made it the official midpoint of lightness.",
   },
   {
-    token: "international-orange",
-    name: "international orange",
-    hex: "#c0362c",
+    token: "indigo",
+    name: "indigo",
+    hex: "#4000ff",
     role: "accent",
     description:
-      "a rusty red-orange that started as the golden gate bridge’s primer; architect irving morrow liked it against the fog and kept it.",
+      "a violet-blue named after indicum, the romans’ word for a dye so valuable it was traded as blue gold.",
   },
   {
     token: "tiffany-blue",

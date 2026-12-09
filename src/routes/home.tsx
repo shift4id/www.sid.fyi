@@ -23,7 +23,7 @@ const interests: Interest[] = [
   {
     field: "visual arts",
     subjects: ["photography", "cinematography"],
-    line: "watching too many movies and calling it research",
+    line: "watching movies and calling it research",
   },
 ];
 

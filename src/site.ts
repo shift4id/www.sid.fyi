@@ -10,7 +10,7 @@ export const colors = {
   foreground: "#16161d",
   muted: "#6c6c6d",
   highlight: "#81d8d0",
-  accent: "#c0362c",
+  accent: "#4000ff",
   gray: "#767676",
 } as const;
 

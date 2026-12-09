@@ -36,7 +36,7 @@
   --color-cosmic-latte: #fff8e7;
   --color-eigengrau: #16161d;
   --color-middle-gray: #767676;
-  --color-international-orange: #c0362c;
+  --color-indigo: #4000ff;
   --color-tiffany-blue: #81d8d0;
 
   --color-background: var(--color-cosmic-latte);
@@ -45,7 +45,7 @@
   --color-muted: color-mix(in srgb, var(--color-middle-gray) 90%, var(--color-eigengrau));
   --color-rule: color-mix(in srgb, var(--color-middle-gray) 30%, var(--color-background));
 
-  --color-accent: var(--color-international-orange);
+  --color-accent: var(--color-indigo);
   --color-highlight: var(--color-tiffany-blue);
 
   --color-ink: color-mix(in srgb, var(--color-foreground) 55%, var(--color-background));
