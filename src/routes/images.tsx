@@ -19,13 +19,45 @@ async function png(page: Html, width: number, height: number): Promise<Response>
   return new Response(image, { headers: { "Content-Type": "image/png" } });
 }
 
-const renderIcon = (size: number): Promise<Response> =>
+const heart = [
+  "................",
+  "................",
+  "................",
+  "...####..####...",
+  "..#++++##++++#..",
+  ".#++++++++++++#.",
+  ".#++++++++++++#.",
+  ".#++++++++++++#.",
+  "..#++++++++++#..",
+  "...#++++++++#...",
+  "....#++++++#....",
+  ".....#++++#.....",
+  "......#++#......",
+  ".......##.......",
+  "................",
+  "................",
+];
+
+const pixel: Record<string, string> = { "#": colors.foreground, "+": colors.highlight };
+
+const renderIcon = (size: number, opaque: boolean): Promise<Response> =>
   png(
-    <div style={`${base};background:${colors.background}`}>
-      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 100 100">
-        <rect x="20" y="20" width="60" height="60" fill={colors.highlight} />
-      </svg>
-    </div>,
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      shape-rendering="crispEdges"
+    >
+      {opaque && <rect width="16" height="16" fill={colors.background} />}
+      {heart.flatMap((row, y) =>
+        row
+          .split("")
+          .map((cell, x) =>
+            cell in pixel ? <rect x={x} y={y} width="1" height="1" fill={pixel[cell]} /> : null,
+          ),
+      )}
+    </svg>,
     size,
     size,
   );
@@ -38,11 +70,18 @@ const renderCard = (title: string, tagline: string): Promise<Response> =>
       <div
         style={`display:flex;justify-content:space-between;align-items:center;font-size:34px;color:${colors.muted}`}
       >
-        <div style="display:flex">sid.fyi</div>
-        <div style={`display:flex;width:44px;height:44px;background:${colors.highlight}`} />
+        <div style="display:flex">{title === fullName ? "" : fullName}</div>
       </div>
       <div style="display:flex;flex-direction:column;gap:28px">
-        <div style="display:flex;font-size:132px;letter-spacing:-0.02em">{title}</div>
+        <div style="display:flex;flex-direction:column;align-items:flex-start;margin-left:-8px">
+          {title.split(" ").map((line) => (
+            <div
+              style={`display:flex;padding:0 8px;font-size:132px;letter-spacing:-0.02em;background:${colors.highlight}`}
+            >
+              {line}
+            </div>
+          ))}
+        </div>
         <div style={`display:flex;font-size:44px;color:${colors.muted}`}>{tagline}</div>
       </div>
     </div>,
@@ -51,8 +90,8 @@ const renderCard = (title: string, tagline: string): Promise<Response> =>
   );
 
 export const images: Routes = {
-  "/icon.png": () => renderIcon(512),
-  "/apple-icon.png": () => renderIcon(180),
+  "/icon.png": () => renderIcon(512, false),
+  "/apple-icon.png": () => renderIcon(180, true),
   "/og/home.png": () => renderCard(fullName, siteDescription),
   ...Object.fromEntries(
     Object.entries(pages).map(([page, { title, description }]) => [
